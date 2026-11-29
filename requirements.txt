@@ -1,14 +1,2 @@
-# Целевая версия Python: 3.11. Совместимую пару обновлять одновременно.
-torch==2.9.1
-torchvision==0.24.1
-
-# Численные вычисления, графики и анализ признаков.
-numpy>=1.26,<3
-matplotlib>=3.8,<4
-# TSNE.max_iter в учебном notebook требует scikit-learn >= 1.5.
-scikit-learn>=1.5,<2
-
-# Учебные notebooks и тесты.
-notebook>=7,<8
-ipykernel>=6.29,<8
-pytest>=8,<10
+# Общие зависимости команды. pip разрешает путь относительно этого файла.
+-r utils/requirements.txt

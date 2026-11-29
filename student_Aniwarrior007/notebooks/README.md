@@ -7,10 +7,10 @@
 
 ## Как открыть и выполнить
 
-Из корня проекта:
+Из папки `student_Aniwarrior007/`:
 
 ```bash
-source .venv/bin/activate
+source ../.venv/bin/activate
 python -m pip install -r requirements.txt
 python -m notebook notebooks/supcon_from_scratch.ipynb
 ```

@@ -25,10 +25,10 @@ htmlcov/
 .ipynb_checkpoints/
 
 # Датасеты, веса и автоматически созданные результаты.
-/data/
-/outputs/
-/checkpoints/
-/runs/
+data/
+outputs/
+checkpoints/
+runs/
 *.pt
 *.pth
 *.ckpt
