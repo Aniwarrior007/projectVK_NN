@@ -1,0 +1,37 @@
+# Окружения и локальные настройки.
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Python, сборка и проверки.
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter: исходные .ipynb сохраняем, временные файлы — нет.
+.ipynb_checkpoints/
+
+# Датасеты, веса и автоматически созданные результаты.
+/data/
+/outputs/
+/checkpoints/
+/runs/
+*.pt
+*.pth
+*.ckpt
+
+# При публикации выбираем небольшие подтверждённые результаты вручную
+# и размещаем их отдельно от автоматически создаваемых outputs.

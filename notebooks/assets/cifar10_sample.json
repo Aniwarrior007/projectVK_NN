@@ -1,0 +1,376 @@
+{
+  "dataset_url": "https://huggingface.co/datasets/uoft-cs/cifar10",
+  "original_dataset_url": "https://www.cs.toronto.edu/~kriz/cifar.html",
+  "api_url": "https://datasets-server.huggingface.co/rows?dataset=uoft-cs%2Fcifar10&config=plain_text&split=train&offset=0&length=100",
+  "split": "train",
+  "config": "plain_text",
+  "retrieved_on": "2026-11-29",
+  "selection": "First 6 examples per class among mirror train rows 0..99; grouped by class",
+  "image_encoding": "Decoded Dataset Viewer JPEG previews; not pixel-identical benchmark originals",
+  "usage": "Teaching figures and untrained-feature projection only; not CIFAR evaluation",
+  "sample_sha256": "53beedfc28f6030c92cb7934013695f08e300680591091f9f5d8cce8f62de906",
+  "smoke_source": "results/smoke_cpu/comparison.json",
+  "smoke_comparison_sha256": "a0e92f10a3e2003a2c36d5e1244b64dc1f0886544c3a892f05b9ca5d936c7df7",
+  "samples": [
+    {
+      "row_index": 0,
+      "label": 0,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/0/img/image.jpg",
+      "download_sha256": "c40bdb961579302bc3d4e9c80eaafb148e865300c2695d4451b9972524674d09"
+    },
+    {
+      "row_index": 2,
+      "label": 0,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/2/img/image.jpg",
+      "download_sha256": "d900f6bc649a79779b8eef1d97da566ac22881cf34ee8bfe2cb59cf2f30c225e"
+    },
+    {
+      "row_index": 29,
+      "label": 0,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/29/img/image.jpg",
+      "download_sha256": "487a443306e776d91469c036d07744cad342344e0bec971a3a590da763508b23"
+    },
+    {
+      "row_index": 48,
+      "label": 0,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/48/img/image.jpg",
+      "download_sha256": "bc3cda2b4c718dc6dc3b8ecebe61ef898f1143ea765688216d42192136e9c4b0"
+    },
+    {
+      "row_index": 52,
+      "label": 0,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/52/img/image.jpg",
+      "download_sha256": "101a55033119a2b96c464c3aaf54813ad3be78a012b8758db29d51990131c103"
+    },
+    {
+      "row_index": 69,
+      "label": 0,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/69/img/image.jpg",
+      "download_sha256": "5b2dd354c0f670026157c505178efd6938bc61599cfb0e57909b3bb0c8868f74"
+    },
+    {
+      "row_index": 6,
+      "label": 1,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/6/img/image.jpg",
+      "download_sha256": "56f2327be04bc16d00e9fe8b8bdf46a554c146de1fcaa6c9d07b96682c67026c"
+    },
+    {
+      "row_index": 9,
+      "label": 1,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/9/img/image.jpg",
+      "download_sha256": "58311e24ebb75e9aa4c53a078741e87a7a6e1574399eecef5c6aaf9366aaabc0"
+    },
+    {
+      "row_index": 14,
+      "label": 1,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/14/img/image.jpg",
+      "download_sha256": "e35fda6d206e03fa4db962f6022602fc973d253d47c144f156cfe2f56152e178"
+    },
+    {
+      "row_index": 19,
+      "label": 1,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/19/img/image.jpg",
+      "download_sha256": "a41b15ee76873db267607bb5328f46f2d88751638d0361f8f4f0ddd47daff265"
+    },
+    {
+      "row_index": 24,
+      "label": 1,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/24/img/image.jpg",
+      "download_sha256": "781e1c1155f5ee6d4b660a1d8d58bac51b494fc25384d111884935496df46daa"
+    },
+    {
+      "row_index": 39,
+      "label": 1,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/39/img/image.jpg",
+      "download_sha256": "a0bfc8f888725cb69a6a9b5da878bb1ffb1659addc210946f3b32b2b240333bb"
+    },
+    {
+      "row_index": 3,
+      "label": 2,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/3/img/image.jpg",
+      "download_sha256": "689ae75040417171bded17ff3db89680618aa9134d4f1ec2ccd5b075691e00fc"
+    },
+    {
+      "row_index": 5,
+      "label": 2,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/5/img/image.jpg",
+      "download_sha256": "4e3ba69cbc0d9bd310ba19486e4bc5a102e0333bd1c4d8138a1a9990bf9fb8db"
+    },
+    {
+      "row_index": 7,
+      "label": 2,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/7/img/image.jpg",
+      "download_sha256": "5c21135abd692299dc30f92934484f48729d4b0eef2564d34d89c363476547be"
+    },
+    {
+      "row_index": 21,
+      "label": 2,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/21/img/image.jpg",
+      "download_sha256": "4d676e93ae420504208ff863b526926a0be45b5821ee4adbed56d155fe3c94ac"
+    },
+    {
+      "row_index": 23,
+      "label": 2,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/23/img/image.jpg",
+      "download_sha256": "91dcde22934dad95685fc16dff547c2b5482db5e6b3ff01e55f259dee860a8fd"
+    },
+    {
+      "row_index": 25,
+      "label": 2,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/25/img/image.jpg",
+      "download_sha256": "9d0006f2108fab49049514092fc2b3887fda7496780519f58640e3c058f3bcf7"
+    },
+    {
+      "row_index": 13,
+      "label": 3,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/13/img/image.jpg",
+      "download_sha256": "6cd57dff9672100d414f095083c6bf542f064a72e25c72fce10b9396e5b00af2"
+    },
+    {
+      "row_index": 15,
+      "label": 3,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/15/img/image.jpg",
+      "download_sha256": "01ce6aeff2004f384c2f093b5671c3af696aa0c2f03b6acd0fab47a189dc197d"
+    },
+    {
+      "row_index": 22,
+      "label": 3,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/22/img/image.jpg",
+      "download_sha256": "a5e976785cb45374582e9cd340bb686ce1d098e561f48e03452e5d2b44c3008a"
+    },
+    {
+      "row_index": 55,
+      "label": 3,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/55/img/image.jpg",
+      "download_sha256": "b4e3f6e7ca9772864ee4a13e500b325fc6e7e3ade6524a168ed6061a75145110"
+    },
+    {
+      "row_index": 58,
+      "label": 3,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/58/img/image.jpg",
+      "download_sha256": "d72c17e86ebe1f46c25e37b8cdf6928b1e931634a8fdb2aba4dbae3c31eda22e"
+    },
+    {
+      "row_index": 59,
+      "label": 3,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/59/img/image.jpg",
+      "download_sha256": "eda452ac3a5d11ec123216701aed11fadbb54d0c38ca5482c1d3f3c228e8b7c2"
+    },
+    {
+      "row_index": 8,
+      "label": 4,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/8/img/image.jpg",
+      "download_sha256": "2275c553b07fb1a063fbb9ffd3bc1a10f2728c71e42ca76ac049a3e465f4e200"
+    },
+    {
+      "row_index": 20,
+      "label": 4,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/20/img/image.jpg",
+      "download_sha256": "f496cb9f58b9278eab110f170e413934e77f692682e40ee47bacef222b4fee20"
+    },
+    {
+      "row_index": 37,
+      "label": 4,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/37/img/image.jpg",
+      "download_sha256": "6601d6d9c035713a83ea8599c9f62344372479a540da381e1d2a6d3d7b3fc025"
+    },
+    {
+      "row_index": 44,
+      "label": 4,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/44/img/image.jpg",
+      "download_sha256": "6d31ffbf7e4aab1b53ebb7b219c2919e2a29c4b2aaf7f1e5e67cad4063bc4359"
+    },
+    {
+      "row_index": 61,
+      "label": 4,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/61/img/image.jpg",
+      "download_sha256": "c10794a5eb4a8db1e332b6c235c873db0b2c0b38175a0d29a863caaccaf920fb"
+    },
+    {
+      "row_index": 77,
+      "label": 4,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/77/img/image.jpg",
+      "download_sha256": "8ce0361dfd5cf6188a4fd518f7af1f93f728d353b3b2239602436dadf578932b"
+    },
+    {
+      "row_index": 10,
+      "label": 5,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/10/img/image.jpg",
+      "download_sha256": "614a758fc9c5389516e4bb9dc430069011250fff2acb259977b1e4a03b37ac2f"
+    },
+    {
+      "row_index": 16,
+      "label": 5,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/16/img/image.jpg",
+      "download_sha256": "1e20ac6a75d7c36a3357365ab64647cc279bb82b345ddba8374196aec0c31e67"
+    },
+    {
+      "row_index": 17,
+      "label": 5,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/17/img/image.jpg",
+      "download_sha256": "b991a759e528cc34b8db8771843eb6743529aef3760172a746e73847399899d7"
+    },
+    {
+      "row_index": 28,
+      "label": 5,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/28/img/image.jpg",
+      "download_sha256": "44d697d9a1e8836440c45ad7a3da71426b02cab5f32fe1e36d5b0d7406b69468"
+    },
+    {
+      "row_index": 42,
+      "label": 5,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/42/img/image.jpg",
+      "download_sha256": "3627b1fe9818cc74bef8daf32da90ff5c168416175e4fd0c0b33e200a5ff50fe"
+    },
+    {
+      "row_index": 46,
+      "label": 5,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/46/img/image.jpg",
+      "download_sha256": "4b1d14c030e2e84574aeac2230a32677ed297de826d5edd506b44531ba888ed1"
+    },
+    {
+      "row_index": 1,
+      "label": 6,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/1/img/image.jpg",
+      "download_sha256": "d6ce718a7333f0028fc12c5b52a2ab42bb6285efd80fa3fc5725b2624fdd1715"
+    },
+    {
+      "row_index": 11,
+      "label": 6,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/11/img/image.jpg",
+      "download_sha256": "f44efac69cd90fdd8c8d17f6b0787e8a59f84a38dab1cd52bacc9a1ed71e044c"
+    },
+    {
+      "row_index": 12,
+      "label": 6,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/12/img/image.jpg",
+      "download_sha256": "23d725f1fe9870cb46cdd67e8c1a3da72dfacf1ace64a1a64de99c54699b67b7"
+    },
+    {
+      "row_index": 31,
+      "label": 6,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/31/img/image.jpg",
+      "download_sha256": "4ac73e064567079d78ba8a639cd8c42ccb97d65462119ddadfcbf328334a8cb6"
+    },
+    {
+      "row_index": 33,
+      "label": 6,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/33/img/image.jpg",
+      "download_sha256": "4d103c5af746e08ce97cab6029d8f9be0551d6e6099f86b04a68857685be0ceb"
+    },
+    {
+      "row_index": 41,
+      "label": 6,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/41/img/image.jpg",
+      "download_sha256": "cd20f91c04f7c7e58e14219d9241ec40b0ea9ff89e30b7cc614a2282bc923bc7"
+    },
+    {
+      "row_index": 4,
+      "label": 7,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/4/img/image.jpg",
+      "download_sha256": "93e38fbe0e7716c67b302a70dec08bb978ffc4a764605532149beb494e1fdb7c"
+    },
+    {
+      "row_index": 30,
+      "label": 7,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/30/img/image.jpg",
+      "download_sha256": "b0d8610c00820fe2c55ec5b43864db68d7c7cff364cb833f44b6e814786700d5"
+    },
+    {
+      "row_index": 32,
+      "label": 7,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/32/img/image.jpg",
+      "download_sha256": "42d7928a9efe1b97d33416251406aeb55c562a7333c426aeebc6c4c56c091ffc"
+    },
+    {
+      "row_index": 36,
+      "label": 7,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/36/img/image.jpg",
+      "download_sha256": "110079647e18bca16e5a15aa98e2d5576f1ece73049a4161ffe09ed8e5e35c10"
+    },
+    {
+      "row_index": 53,
+      "label": 7,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/53/img/image.jpg",
+      "download_sha256": "f47d8b985d33ec1b47ce301e13bf73179a5694f6c1286053fb302b843d56d181"
+    },
+    {
+      "row_index": 65,
+      "label": 7,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/65/img/image.jpg",
+      "download_sha256": "ef595ea565254c41aa1e3d4da39477a81d6cd9cd7f06a52c6d93619c93dad178"
+    },
+    {
+      "row_index": 18,
+      "label": 8,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/18/img/image.jpg",
+      "download_sha256": "a63ed1b97219ba2a3f19c9cdab665a6276a9019d18e6e5bb73b06b828710a4bc"
+    },
+    {
+      "row_index": 26,
+      "label": 8,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/26/img/image.jpg",
+      "download_sha256": "3e4d91a885bd43fea8566c074c5a103870b6e4022accf0b4c31986ec12d4d18b"
+    },
+    {
+      "row_index": 34,
+      "label": 8,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/34/img/image.jpg",
+      "download_sha256": "5c12bbd98e367093829df3ca2b688ca038afb0d8a0fa9319a1cfa7bbbe33f867"
+    },
+    {
+      "row_index": 35,
+      "label": 8,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/35/img/image.jpg",
+      "download_sha256": "f4e19d1c5b57a74a1031d2df3d7cbaccab19ae04ae7ea3d59297e5635e6dc304"
+    },
+    {
+      "row_index": 71,
+      "label": 8,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/71/img/image.jpg",
+      "download_sha256": "d75dcccf647e95806c6530d5f4b00360a4b555c2e9901291b4f014357ba9c55d"
+    },
+    {
+      "row_index": 76,
+      "label": 8,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/76/img/image.jpg",
+      "download_sha256": "6e3ae292fd8cd4c776896d788756c46137f8f37fee0644be821981154f77e01e"
+    },
+    {
+      "row_index": 27,
+      "label": 9,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/27/img/image.jpg",
+      "download_sha256": "f535a62cf54762ee1c6af0acf235cc9146a3b38e06e6389bee49df20832014b4"
+    },
+    {
+      "row_index": 38,
+      "label": 9,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/38/img/image.jpg",
+      "download_sha256": "d9cfb6adbb07368ae42bce2b1e5dd0b38a359001606110a7406b3bd01c7eee63"
+    },
+    {
+      "row_index": 43,
+      "label": 9,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/43/img/image.jpg",
+      "download_sha256": "ef524bb6e29ed9d3d4e8ee3c8a5adca8bf1711f242c03ae6b6ac2665f2ceb5c1"
+    },
+    {
+      "row_index": 51,
+      "label": 9,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/51/img/image.jpg",
+      "download_sha256": "8f8263d11da2e4564ac8aef10f3cafbbae6648f0e4bfa23b7c07cfd36763b910"
+    },
+    {
+      "row_index": 56,
+      "label": 9,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/56/img/image.jpg",
+      "download_sha256": "adfb6e7140327bdfc08c3b34a2b52e366934060b9d1afe3807f91a3807f57496"
+    },
+    {
+      "row_index": 64,
+      "label": 9,
+      "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/64/img/image.jpg",
+      "download_sha256": "65476a36f0b579fd6393a1fb329b1bf30e907868890979d8ba1492ae1d8a9b18"
+    }
+  ]
+}

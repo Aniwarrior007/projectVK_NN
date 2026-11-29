@@ -1,0 +1,38 @@
+[
+  {
+    "method": "supcon_out",
+    "stage": "pretrain",
+    "epoch": 1,
+    "train_loss": 2.9481687545776367,
+    "train_accuracy": null,
+    "train_examples": 20,
+    "encoder_train_views": 40,
+    "optimizer_steps": 2,
+    "lr_first": 0.05,
+    "lr_last": 0.05,
+    "seconds": 1.0764479580029729,
+    "trainable_encoder_views": 40,
+    "val_loss": null,
+    "val_accuracy": null,
+    "val_macro_f1": null,
+    "validation_seconds": 0.0
+  },
+  {
+    "method": "supcon_out",
+    "stage": "linear",
+    "epoch": 1,
+    "train_loss": 2.3078548908233643,
+    "train_accuracy": 0.1,
+    "train_examples": 20,
+    "encoder_train_views": 20,
+    "optimizer_steps": 2,
+    "lr_first": 0.1,
+    "lr_last": 0.1,
+    "seconds": 0.08652216700284043,
+    "trainable_encoder_views": 0,
+    "val_loss": 2.3058444976806642,
+    "val_accuracy": 0.1,
+    "val_macro_f1": 0.01818181818181818,
+    "validation_seconds": 0.043812541000079364
+  }
+]
