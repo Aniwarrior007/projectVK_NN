@@ -11,6 +11,7 @@
 | Кудряшов Герман (Aniwarrior007) | `supcon/training.py`, `supcon/experiment.py`, `supcon/checkpoint.py`, `supcon/evaluation.py`, `scripts/train.py`, `configs/` | Четыре метода, две стадии, заморозка BatchNorm, resume, CLI и метрики |
 | Кудряшов Герман (Aniwarrior007) | `notebooks/`, скрипты сборки и проверки notebook | Учебный разбор с нуля, 2D-пример, визуализации и исполняемые ячейки |
 | Кудряшов Герман (Aniwarrior007) | `tests/`, `docs/`, `results/smoke_cpu/`, `ROADMAP.md` | Проверки, пояснения, протокол экспериментов и фактические smoke-результаты |
+| Крылов Евгений (kryyloves) | `student_kryyloves/experiments/dynamic_temperature.py`, `README.md` | Dynamic Temperature эксперимент, сравнение с фиксированной τ |
 | Общие материалы команды | `utils/requirements.txt` в корне репозитория | Зависимости Python; корневой и личный requirements ссылаются на один список |
 | Анастасия | [student_a.tolkalina](student_a.tolkalina/README.md) — `cifar_coarse.py`, `supcon_coarse_prototypes.ipynb`, `figures/` | Внутриклассовые прототипы, жёсткие и мягкие веса пар, штраф JS |
 
