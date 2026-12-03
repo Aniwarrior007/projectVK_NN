@@ -13,7 +13,10 @@
 | Кудряшов Герман | `student_Aniwarrior007/notebooks/`, скрипт проверки | Учебное объяснение, 2D-пример и визуализации |
 | Кудряшов Герман | `student_Aniwarrior007/tests/`, `docs/`, `results/smoke_cpu/` | Проверки, протокол и фактические базовые smoke-результаты |
 | Крылов Евгений (kryyloves) | `student_kryyloves/experiments/dynamic_temperature_for_local.py`, `dynamic_temperature_for_colab.py`, `README.md` | Dynamic Temperature и сравнение с фиксированной τ |
+| Анастасия (a-tolkalina) | `student_a.tolkalina/cifar_coarse.py`, `supcon_coarse_prototypes.ipynb`, `figures/` | Внутриклассовые прототипы, жёсткие и мягкие веса пар, штраф JS |
 | Команда | `utils/requirements.txt` | Единый список зависимостей |
+
+Результаты эксперимента с прототипами приведены в исследовательском ноутбуке Анастасии.
 
 ## Дополнения Кудряшова Германа
 
