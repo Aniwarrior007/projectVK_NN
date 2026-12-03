@@ -1,0 +1,4 @@
+method,stage,epoch,train_loss,train_accuracy,train_examples,encoder_train_views,optimizer_steps,lr_first,lr_last,seconds,positive_count_mean,positive_count_min,positive_count_max,temperature,trainable_encoder_views,val_loss,val_accuracy,val_macro_f1,validation_seconds
+supcon_out,pretrain,1,2.947600245475769,,20,40,2,0.05,0.05,1.1497025000062422,3.0,3,3,0.1,40,,,,0.0
+supcon_out,pretrain,2,2.9479265213012695,,20,40,2,0.02525,0.0005,1.2657878749960219,3.0,3,3,0.1,40,,,,0.0
+supcon_out,linear,1,2.3105452060699463,0.1,20,20,2,0.1,0.1,0.13476141699356958,,,,,0,2.299368667602539,0.1,0.01818181818181818,0.07111958300083643

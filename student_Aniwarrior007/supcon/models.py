@@ -1,7 +1,7 @@
 """Компоненты §3.1: CIFAR-encoder, MLP-проекция и отдельный classifier.
 
-Encoder выдаёт r [N,D], projection head — z [N,128]. Оба выхода нормированы
-по последней оси; classifier использует r, а не z. См. docs/architecture.md.
+Encoder выдаёт r [N,D], projection head — z [N,128]. Classifier использует r.
+По умолчанию оба выхода L2-нормированы; нормализация r отключается для ablation.
 """
 
 from torch import Tensor, nn
@@ -21,7 +21,7 @@ class Encoder(nn.Module):
     не скачиваются. freeze() отключает градиенты параметров и обновления BN.
     """
 
-    def __init__(self, backbone: str = "resnet18") -> None:
+    def __init__(self, backbone: str = "resnet18", *, normalize_features: bool = True) -> None:
         super().__init__()
         if backbone == "resnet18":
             network = resnet18(weights=None)
@@ -29,13 +29,16 @@ class Encoder(nn.Module):
             network = resnet50(weights=None)
         else:
             raise ValueError("backbone must be 'resnet18' or 'resnet50'")
+        if not isinstance(normalize_features, bool):
+            raise TypeError("normalize_features must be bool")
+        self.normalize_features = normalize_features
         self.backbone = backbone
         self.feature_dim = network.fc.in_features
         # ImageNet-stem 7x7/stride=2 и maxpool слишком рано сжимают CIFAR 32x32.
         network.conv1 = nn.Conv2d(3, 64, kernel_size=3, stride=1, padding=1, bias=False)
         nn.init.kaiming_normal_(network.conv1.weight, mode="fan_out", nonlinearity="relu")
-        network.maxpool = nn.Identity()                 # [N,64,32,32] сохраняет разрешение
-        network.fc = nn.Identity()                      # убираем ImageNet-классификатор
+        network.maxpool = nn.Identity()
+        network.fc = nn.Identity()
         self.network = network
         self._frozen = False
 
@@ -43,7 +46,7 @@ class Encoder(nn.Module):
         if images.ndim != 4 or images.shape[0] < 1 or images.shape[1:] != (3, 32, 32):
             raise ValueError("images must have nonempty shape [N,3,32,32]")
         features = self.network(images)                 # [N,D], после global average pooling
-        return F.normalize(features, p=2, dim=-1, eps=1e-12)  # [N,D], признаки r
+        return F.normalize(features, dim=-1, eps=1e-12) if self.normalize_features else features
 
     def freeze(self) -> "Encoder":
         """Заморозить параметры И BatchNorm buffers для линейной оценки."""
@@ -85,15 +88,15 @@ class ProjectionHead(nn.Module):
         self.projection_dim = projection_dim
         self.layers = nn.Sequential(
             nn.Linear(feature_dim, hidden_dim),          # [N,D] -> [N,H]
-            nn.ReLU(),                                  # [N,H] -> [N,H]
+            nn.ReLU(),
             nn.Linear(hidden_dim, projection_dim),       # [N,H] -> [N,P]
         )
 
     def forward(self, features: Tensor) -> Tensor:
         if features.ndim != 2 or features.shape[0] < 1 or features.shape[1] != self.feature_dim:
             raise ValueError(f"features must have nonempty shape [N,{self.feature_dim}]")
-        projection = self.layers(features)              # [N,P], P=128 по умолчанию
-        return F.normalize(projection, p=2, dim=-1, eps=1e-12)  # [N,P], проекция z
+        projection = self.layers(features)
+        return F.normalize(projection, p=2, dim=-1, eps=1e-12)
 
 
 class SupConModel(nn.Module):
@@ -103,9 +106,10 @@ class SupConModel(nn.Module):
     Результат нужно вернуть к [B,2,128] перед передачей в контрастивный loss.
     """
 
-    def __init__(self, backbone: str = "resnet18", projection_dim: int = 128) -> None:
+    def __init__(self, backbone: str = "resnet18", projection_dim: int = 128, *,
+                 normalize_encoder: bool = True) -> None:
         super().__init__()
-        self.encoder = Encoder(backbone)
+        self.encoder = Encoder(backbone, normalize_features=normalize_encoder)
         self.head = ProjectionHead(self.encoder.feature_dim, projection_dim)
 
     def forward(self, images: Tensor) -> Tensor:
@@ -131,4 +135,4 @@ class LinearClassifier(nn.Module):
     def forward(self, features: Tensor) -> Tensor:
         if features.ndim != 2 or features.shape[0] < 1 or features.shape[1] != self.feature_dim:
             raise ValueError(f"features must have nonempty shape [N,{self.feature_dim}]")
-        return self.linear(features)                    # [N,C], без L2 и softmax
+        return self.linear(features)

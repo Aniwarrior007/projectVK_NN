@@ -1,0 +1,638 @@
+{
+  "question": "Как состав батча влияет на признаки SupCon при фиксированном batch_size?",
+  "results": [
+    {
+      "sampling": "random",
+      "seed": 42,
+      "status": "complete",
+      "method": "supcon_out",
+      "mode": "smoke",
+      "dataset": "cifar10",
+      "data_source": "synthetic_noise",
+      "backbone": "resnet18",
+      "device": "cpu",
+      "split_sha256": "71196cb9820cdfd0a7309e784878cf90531f234e794eb5c088770bebcdc8ed89",
+      "initial_encoder_sha256": "99e96cdd94ea95d29118bd46a1fd37c10f92966b04eb5c7917deb5c6fe3fa2d9",
+      "best_validation_accuracy": 0.1,
+      "test": {
+        "loss": 2.3047637939453125,
+        "accuracy": 0.1,
+        "macro_f1": 0.02,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "n_samples": 10,
+        "seconds": 0.09086904199648416
+      },
+      "budget": {
+        "epochs_by_stage": {
+          "pretrain": 2,
+          "linear": 1
+        },
+        "optimizer_steps": 6,
+        "encoder_train_views": 100,
+        "trainable_encoder_views": 80,
+        "seconds": 2.3794464169986895,
+        "validation_seconds": 0.043628874998830725
+      }
+    },
+    {
+      "sampling": "balanced",
+      "seed": 42,
+      "status": "complete",
+      "method": "supcon_out",
+      "mode": "smoke",
+      "dataset": "cifar10",
+      "data_source": "synthetic_noise",
+      "backbone": "resnet18",
+      "device": "cpu",
+      "split_sha256": "71196cb9820cdfd0a7309e784878cf90531f234e794eb5c088770bebcdc8ed89",
+      "initial_encoder_sha256": "99e96cdd94ea95d29118bd46a1fd37c10f92966b04eb5c7917deb5c6fe3fa2d9",
+      "best_validation_accuracy": 0.1,
+      "test": {
+        "loss": 2.3047550201416014,
+        "accuracy": 0.1,
+        "macro_f1": 0.02,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "n_samples": 10,
+        "seconds": 0.04683566700259689
+      },
+      "budget": {
+        "epochs_by_stage": {
+          "pretrain": 2,
+          "linear": 1
+        },
+        "optimizer_steps": 6,
+        "encoder_train_views": 100,
+        "trainable_encoder_views": 80,
+        "seconds": 2.5502517919958336,
+        "validation_seconds": 0.07111958300083643
+      }
+    },
+    {
+      "sampling": "random",
+      "seed": 43,
+      "status": "complete",
+      "method": "supcon_out",
+      "mode": "smoke",
+      "dataset": "cifar10",
+      "data_source": "synthetic_noise",
+      "backbone": "resnet18",
+      "device": "cpu",
+      "split_sha256": "71196cb9820cdfd0a7309e784878cf90531f234e794eb5c088770bebcdc8ed89",
+      "initial_encoder_sha256": "3d21538cbbd39ba6e4d3743c137a1988b2ce228e76adac0bfa378d9c4ff49cd5",
+      "best_validation_accuracy": 0.1,
+      "test": {
+        "loss": 2.305562400817871,
+        "accuracy": 0.1,
+        "macro_f1": 0.01818181818181818,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "n_samples": 10,
+        "seconds": 0.0504750000036438
+      },
+      "budget": {
+        "epochs_by_stage": {
+          "pretrain": 2,
+          "linear": 1
+        },
+        "optimizer_steps": 6,
+        "encoder_train_views": 100,
+        "trainable_encoder_views": 80,
+        "seconds": 2.6369355839997297,
+        "validation_seconds": 0.04882362499483861
+      }
+    },
+    {
+      "sampling": "balanced",
+      "seed": 43,
+      "status": "complete",
+      "method": "supcon_out",
+      "mode": "smoke",
+      "dataset": "cifar10",
+      "data_source": "synthetic_noise",
+      "backbone": "resnet18",
+      "device": "cpu",
+      "split_sha256": "71196cb9820cdfd0a7309e784878cf90531f234e794eb5c088770bebcdc8ed89",
+      "initial_encoder_sha256": "3d21538cbbd39ba6e4d3743c137a1988b2ce228e76adac0bfa378d9c4ff49cd5",
+      "best_validation_accuracy": 0.1,
+      "test": {
+        "loss": 2.305463409423828,
+        "accuracy": 0.1,
+        "macro_f1": 0.01818181818181818,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "n_samples": 10,
+        "seconds": 0.047577583995007444
+      },
+      "budget": {
+        "epochs_by_stage": {
+          "pretrain": 2,
+          "linear": 1
+        },
+        "optimizer_steps": 6,
+        "encoder_train_views": 100,
+        "trainable_encoder_views": 80,
+        "seconds": 2.532573749005678,
+        "validation_seconds": 0.04693799999949988
+      }
+    }
+  ],
+  "paired_checks": [
+    {
+      "seed": 42,
+      "same_split": true,
+      "same_initial_encoder": true,
+      "same_forward_views": true
+    },
+    {
+      "seed": 43,
+      "same_split": true,
+      "same_initial_encoder": true,
+      "same_forward_views": true
+    }
+  ],
+  "selection_metric": "best_validation_accuracy",
+  "budget_note": "P×K не повторяет индексы внутри эпохи, но может отбросить остатки. Сравните фактические views и шаги.",
+  "interpretation": "Синтетический smoke проверяет исполнение; выводы о качестве требуют CIFAR и нескольких seed."
+}

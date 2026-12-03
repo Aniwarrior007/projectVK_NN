@@ -1,31 +1,38 @@
 # projectVK_NN — Supervised Contrastive Learning
 
 Учебный проект по статье Khosla et al., NeurIPS 2020: Python 3.11, PyTorch,
-CIFAR-10/100. Код и учебные материалы организованы по ответственным участникам.
+CIFAR-10/100. Части участников находятся в отдельных папках.
 
 | Папка | Ответственный | Содержание |
 | --- | --- | --- |
-| [student_Aniwarrior007](student_Aniwarrior007/README.md) | Кудряшов Герман (Aniwarrior007) | Текущая реализация CE, SimCLR, SupCon out/in; архитектура, данные, обучение, тесты и учебный notebook |
-| [utils](utils/README.md) | Общие материалы команды | Единый список зависимостей; сюда добавляются действительно общие компоненты |
-| [student_a.tolkalina](student_a.tolkalina/README.md) | Анастасия | [Исследование жёстких и мягких прототипов в SupCon на CIFAR-100](student_a.tolkalina/supcon_coarse_prototypes.ipynb) |
+| [student_Aniwarrior007](student_Aniwarrior007/README.md) | Кудряшов Герман (Aniwarrior007) | Базовая реализация CE, SimCLR, SupCon out/in; обучение, тесты, notebook; исследование признаков и состава батча |
+| [student_kryyloves](student_kryyloves/README.md) | Крылов Евгений (kryyloves) | Отдельный эксперимент с динамической температурой |
+| [student_a.tolkalina](student_a.tolkalina/README.md) | Анастасия (a-tolkalina) | [Исследование жёстких и мягких прототипов в SupCon на CIFAR-100](student_a.tolkalina/supcon_coarse_prototypes.ipynb) |
+| [utils](utils/README.md) | Команда | Общие зависимости Python |
 
-Подробное распределение и правила добавления следующих частей —
-[CONTRIBUTIONS.md](CONTRIBUTIONS.md). Для нового участника создаётся собственная
-папка `student_<GitHub-login>` с его кодом, ноутбуками и описанием выполненной работы.
+Распределение файлов — в [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
+Авторство метода, сторонние реализации и наши изменения разобраны в
+[таблице источников](student_Aniwarrior007/docs/sources.md).
 
-## С чего начать
+## Материалы
 
-- [Учебный notebook: 16 разделов, формулы, код и графики](student_Aniwarrior007/notebooks/supcon_from_scratch.ipynb).
-- [Описание алгоритма, структуры и команд запуска](student_Aniwarrior007/README.md).
-- [Этапы реализации](student_Aniwarrior007/ROADMAP.md).
-- [Измеренные smoke-результаты](student_Aniwarrior007/results/smoke_cpu/README.md).
+- [Учебный notebook: 16 разделов](student_Aniwarrior007/notebooks/supcon_from_scratch.ipynb).
+- [Код, команды и ограничения базовой части](student_Aniwarrior007/README.md).
+- [План экспериментов](student_Aniwarrior007/ROADMAP.md).
+- [Новые эксперименты и проверки 3 декабря](student_Aniwarrior007/docs/dec03_results.md):
+  состав батча на CIFAR-10, kNN и контролируемый temperature smoke.
+- [Измеренные smoke-результаты базовых методов](student_Aniwarrior007/results/smoke_cpu/README.md).
+- Dynamic Temperature: [локальный скрипт](student_kryyloves/experiments/dynamic_temperature_for_local.py),
+  [версия Colab](student_kryyloves/experiments/dynamic_temperature_for_colab.py).
 
 В части Анастасии завершено сравнение четырёх вариантов SupCon на CIFAR-100.
-Сохранённые smoke-метрики базовой реализации получены отдельно на синтетических данных.
+Smoke-метрики базовой части получены на синтетических данных. Эксперимент
+Dynamic Temperature хранится и описывается отдельно; его кривые loss не являются
+сравнением accuracy четырёх базовых методов на CIFAR.
 
-## Запуск
+## Запуск базовой части
 
-После клонирования, из корня репозитория:
+Из корня репозитория:
 
 ```bash
 python3.11 -m venv .venv
@@ -38,21 +45,19 @@ python -m notebook notebooks/supcon_from_scratch.ipynb
 ```
 
 В Windows активация окружения: `.venv\Scripts\Activate.ps1`.
-После перехода в личную папку команды и относительные пути совпадают
-с подробными инструкциями этой части.
+Внутренние команды выполняются из папки соответствующего участника.
 
-Все тесты можно запустить из корня репозитория:
+Тесты базовой части можно запустить из корня:
 
 ```bash
 source .venv/bin/activate
 python -m pytest -q
 ```
 
-Для сверки с авторской реализацией сначала выполните из личной папки
-`python -m scripts.fetch_author_reference` — это единственная подготовительная
-команда тестов, требующая сети. Без загруженного эталона соответствующие тесты
-явно пропускаются. Отчёт проверки структуры —
-[docs/repository_structure.md](docs/repository_structure.md).
+Для сверки с авторским loss сначала выполните из `student_Aniwarrior007/`
+`python -m scripts.fetch_author_reference`. Загрузка требует сети; без неё
+соответствующие тесты явно пропускаются. Скачанный файл проверяется по SHA256
+и остаётся отдельно от нашего runtime. [Подробнее](student_Aniwarrior007/docs/sources.md).
 
 Источники: [статья](https://arxiv.org/abs/2004.11362),
-[авторская реализация](https://github.com/HobbitLong/SupContrast).
+[HobbitLong/SupContrast](https://github.com/HobbitLong/SupContrast).

@@ -1,0 +1,5 @@
+seed,sampling,validation_accuracy,test_accuracy,macro_f1,encoder_forward_views,trainable_encoder_views,optimizer_steps
+42,random,0.1,0.1,0.02,100,80,6
+42,balanced,0.1,0.1,0.02,100,80,6
+43,random,0.1,0.1,0.01818181818181818,100,80,6
+43,balanced,0.1,0.1,0.01818181818181818,100,80,6
