@@ -198,7 +198,8 @@ outputs/<run>/
 ```
 
 Для `--method all` добавляются `comparison.json` и `comparison.csv`.
-Тяжёлые outputs исключены из Git. Небольшие фактически измеренные smoke-артефакты
-сохранены в [results/smoke_cpu](../results/smoke_cpu/README.md).
+Тяжёлые outputs исключены из Git. Smoke служит технической проверкой.
+Измерения на оригинальном CIFAR-10
+сохранены в [results/dec03_cpu](../results/dec03_cpu/README.md).
 Итог проверок и ограничения реальных экспериментов —
 в [отчёте обучения](training_test_results.md).

@@ -1,45 +1,21 @@
-# Проверки и короткие эксперименты — 3 декабря 2026
+# Эксперименты и результаты
 
-Дополнения учебной части Кудряшова Германа: управление составом батча,
-нормализацией encoder, расписанием температуры и оценка признаков через kNN.
-Источники и границы заимствований — в [sources.md](sources.md).
+Кудряшов Герман. Запуски выполнены 3 декабря 2026 года на CPU,
+Python 3.11.18, PyTorch 2.9.1 и torchvision 0.24.1.
 
-## Что проверено
+## Цель и условия
 
-Python 3.11.18, PyTorch 2.9.1, torchvision 0.24.1, CPU. Совместимость 117
-установленных пакетов проверена `uv pip check`. Python восстановлен в постоянной
-локальной папке `.python/`; прежняя ссылка из `.venv` в `/tmp` была нерабочей.
-Окружение и интерпретатор исключены из Git.
+Проверялось влияние состава батча на представления SupCon при одинаковом
+размере батча. Использован оригинальный CIFAR-10: официальный архив проверен
+по MD5, URL и SHA256 сохранены в [манифесте данных](../results/dec03_cpu/cifar10_source.json).
 
-- Полный pytest: **298 passed**, без ошибок и пропусков, 19.92 s.
-  После правки подписей графика повторно прошли 5 тестов его протокола.
-- Проверены совместимость старых checkpoints, точный CPU resume, в том числе
-  с balanced sampler, отключённой нормализацией и меняющейся температурой.
-- Четыре метода прошли полный новый smoke-цикл на ResNet-18. Отдельно выполнен
-  CE smoke с ненормированными признаками; это проверка опции, а не ablation качества.
-- Notebook: 83 ячейки, все 26 кодовых выполнены, 0 ошибок, 14 PNG, 6.26 s.
-  Изменены вступление, источники и поиск assets; сохранены идентификаторы ячеек.
-  Удалён Python-генератор, дублировавший весь notebook: теперь материал
-  редактируется в одном `.ipynb`, а отдельный validator проверяет исполнение.
-  Графики просмотрены в PNG, HTML-preview сохранён в локальном outputs.
-- kNN проверен на старом checkpoint и на новом запуске. Параметр k выбирается
-  по validation; train-bank и validation не пересекаются.
-
-Машинные сводки: [pytest](../results/dec03_cpu/pytest_summary.json),
-[notebook](../results/dec03_cpu/notebook_execution.json).
-CUDA/MPS на этом оборудовании недоступны.
-
-## Состав батча на оригинальном CIFAR-10
-
-Официальный Python-архив проверен по MD5 torchvision; URL и SHA256 сохранены
-в [манифесте данных](../results/dec03_cpu/cifar10_source.json). JPEG-превью из
-ноутбука в этом обучении не использовались.
-
-Условия заданы до оценки: ResNet-18, SupCon outside log, τ=0.1, batch size 100,
+Условия: ResNet-18, SupCon outside log, τ=0.1, batch size 100,
 1 000 train / 200 validation / 200 test, 2 pretrain-эпохи и 1 linear-эпоха.
-Split seed 42 фиксирован; training seeds 42 и 43. SGD и warmup/cosine одинаковы.
-Balanced-батч содержит 5 классов по 20 изображений: для каждого anchor это
-39 позитивов при двух views. Индексы внутри эпохи не повторяются.
+Split seed 42 фиксирован; training seeds 42 и 43. Оптимизатор и scheduler одинаковы.
+Balanced-батч содержит 5 классов по 20 изображений: при двух views каждый
+anchor имеет 39 позитивов. Повторов индексов внутри эпохи нет.
+
+Команда из `student_Aniwarrior007/` после скачивания CIFAR-10:
 
 ```bash
 python -m experiments.batch_composition --mode quick --seeds 42 43 \
@@ -48,36 +24,36 @@ python -m experiments.batch_composition --mode quick --seeds 42 43 \
   --num-threads 2 --device cpu --output-dir outputs/dec03_batches_cifar
 ```
 
-| Seed | Батч | Среднее число позитивов за pretrain | Validation accuracy | Итоговая test accuracy |
+## Состав батча
+
+| Seed | Батч | Среднее число позитивов | Validation accuracy | Test accuracy |
 | --- | --- | --- | --- | --- |
 | 42 | random | 20.480 | 12.5% | 10.5% |
 | 42 | balanced | 39.000 | 13.0% | 11.0% |
 | 43 | random | 20.518 | 11.0% | 12.0% |
 | 43 | balanced | 39.000 | 10.5% | 11.0% |
 
-В каждой паре совпали split и начальные веса encoder. В этом наборе sampler
-использовал все 1 000 train-изображений: оба режима получили 30 optimizer steps,
-5 000 тренировочных views через encoder, из них 4 000 с обучаемым encoder.
-Тренировочные циклы заняли 81–89 s на запуск; это не полное время задания.
+В каждой паре совпали split и начальные веса encoder. Оба режима использовали
+все 1 000 train-изображений и получили по 30 optimizer steps и 5 000 тренировочных
+views через encoder, из них 4 000 с обучаемым encoder. Тренировочные циклы заняли
+81–89 секунд на запуск.
 
-Средняя validation accuracy равна **11.75% у обоих режимов**. Для seed 42
-balanced дал на один верный ответ больше, для seed 43 — на один меньше.
-Увеличение числа позитивов в этом коротком запуске не дало устойчивого улучшения.
-Двух эпох и двух seed недостаточно для общего вывода о sampler. Меняются
-одновременно число позитивов и разнообразие классов внутри батча.
+Средняя validation accuracy — **11.75% у обоих режимов**. Для seed 42 balanced
+дал на один правильный ответ больше, для seed 43 — на один меньше. При этом
+бюджете увеличение числа позитивов не дало устойчивого улучшения. Меняются
+также количество представленных классов и негативов; для более широкого вывода
+нужны длительное обучение и дополнительные seed. Условия не выбирались по test.
 
-[Все конфигурации, индексы, журналы и метрики](../results/dec03_cpu/batches_cifar/comparison.json),
+[Конфигурации и метрики](../results/dec03_cpu/batches_cifar/comparison.json),
 [CSV](../results/dec03_cpu/batches_cifar/comparison.csv),
-[график validation и времени](../results/dec03_cpu/batches_cifar/comparison.png).
-Условия не выбирались по test; следующий подбор нужно проводить по validation.
+[график](../results/dec03_cpu/batches_cifar/comparison.png).
 
-## kNN и примеры ошибок
+## Оценка признаков через kNN
 
-Для заранее выбранного первого запуска `seed_42/random` использован тот же
-encoder и те же split. Train-bank содержит 1 000 изображений с eval-преобразованиями.
-На 200 validation-изображениях accuracy составила 24% / 19% / 21% для k=1/3/5.
-Выбран k=1. После этого один итоговый test-проход на 200 изображениях дал
-**accuracy 23.5%, macro F1 0.22195**.
+Для первого запуска `seed_42/random` построен банк из 1 000 train-изображений
+с eval-преобразованиями. На 200 validation-изображениях accuracy составила
+24% / 19% / 21% для k=1/3/5. Выбран k=1. Итоговый проход по 200 test-изображениям
+дал **accuracy 23.5%, macro F1 0.22195**.
 
 ```bash
 python -m scripts.evaluate_neighbors \
@@ -85,35 +61,25 @@ python -m scripts.evaluate_neighbors \
   --compare-initial --device cpu --output-dir outputs/dec03_neighbors_cifar
 ```
 
-У linear classifier этого запуска test accuracy 10.5%, но он обучался только
-одну эпоху. Это не сравнение оптимально обученных классификаторов и не доказательство
-общего преимущества kNN. Initial encoder показан только на картинках, без
-дополнительной test-метрики.
+У линейного classifier этого запуска test accuracy 10.5%, но он обучался
+только одну эпоху. По этим числам нельзя заключить, что kNN в целом лучше.
+На примерах соседей классы ещё смешиваются. Картинки случайного encoder
+добавлены для иллюстрации; отдельные test-метрики для него не вычислялись.
 
-В примерах соседей классы ещё смешиваются: у test-запроса automobile ближайший
-train-сосед после обучения — cat. По трём картинкам нельзя установить улучшение
-геометрии. [До обучения](../results/dec03_cpu/neighbors_cifar/neighbors_initial.png),
+[До обучения](../results/dec03_cpu/neighbors_cifar/neighbors_initial.png),
 [после](../results/dec03_cpu/neighbors_cifar/neighbors.png),
-[численные результаты](../results/dec03_cpu/neighbors_cifar/metrics.json).
+[результаты kNN](../results/dec03_cpu/neighbors_cifar/metrics.json).
 
-## Temperature и технические smoke-проверки
+## Проверки и ограничения
 
-Fixed τ=0.1 и cosine τ=0.5→0.07 прошли одинаковый двухэтапный pipeline на
-synthetic noise, seeds 42/43, 3 pretrain + 1 linear-эпоха. В парах совпали
-split, инициализация, эпохи и views; средняя validation accuracy у обоих 10%.
-Это проверка исполнения и сохранения журналов. Значения тренировочного loss
-при разных τ не определяют качество признаков.
+Полный набор из **298 тестов** прошёл без ошибок и пропусков. Проверяются
+значения и градиенты loss, маски, формы тензоров, заморозка BatchNorm, разбиения,
+kNN и восстановление обучения. Авторский loss используется для численной сверки.
+Notebook выполняется сверху вниз с выключенным длительным обучением.
+[Сводка pytest](../results/dec03_cpu/pytest_summary.json),
+[исполнение notebook](../results/dec03_cpu/notebook_execution.json).
 
-```bash
-python -m experiments.temperature_schedule --mode smoke --seeds 42 43 \
-  --pretrain-epochs 3 --linear-epochs 1 --device cpu --output-dir outputs/dec03_temperature
-```
-
-[Журналы temperature](../results/dec03_cpu/temperature_smoke/comparison.json),
-[состав батча на шуме](../results/dec03_cpu/batches_smoke/comparison.json),
-[четыре базовых метода](../results/dec03_cpu/methods_smoke/comparison.json).
-Первоначальная идея Dynamic Temperature находится в части Евгения; здесь
-добавлена контролируемая оценка, его файлы не изменены.
-
-Полноценное сравнение четырёх методов на CIFAR, эксперимент качества с
-нормализацией, несколько бюджетов и минимум три seed остаются следующими задачами.
+Результаты характеризуют короткое обучение на подвыборке. Полноценное сравнение
+CE, SimCLR и обеих форм SupCon на CIFAR ещё не проведено. CUDA/MPS и полное
+обучение на CIFAR-100 требуют отдельной проверки. Источники описаны
+в [sources.md](sources.md), следующие задачи — в [ROADMAP](../ROADMAP.md).

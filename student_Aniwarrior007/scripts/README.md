@@ -1,66 +1,52 @@
-# Команды
+# Команды запуска
 
-Запускайте из `student_Aniwarrior007/` с активным Python 3.11 окружением.
+Команды выполняются из `student_Aniwarrior007/` с активным Python 3.11 окружением.
+
+## Демонстрации и обучение
 
 ```bash
 python -m scripts.demo_losses
 python -m scripts.demo_architecture
-python -m scripts.demo_architecture --backbone resnet50 --dataset cifar100
-python -m scripts.train --mode smoke --method all --device cpu --output-dir outputs/smoke
 python -m scripts.train --config configs/quick.json --download
-python -m scripts.train --resume outputs/smoke/supcon_out/last.pt
 python -m scripts.train --help
 ```
 
-`demo_losses` работает на маленьких тензорах; `demo_architecture` — на FakeData.
-Настоящие CIFAR-изображения в демонстрации включаются флагом `--real-data`,
-первое скачивание разрешается флагом `--download`.
+Методы: `ce`, `simclr`, `supcon_out`, `supcon_in`, `all`. Режимы: `smoke`
+(синтетическая проверка), `quick` (подвыборка CIFAR-10), `full` (настраиваемое
+обучение). Устройства: `cpu`, `cuda`, `mps`, `auto`.
 
-Для обучения доступны методы `ce`, `simclr`, `supcon_out`, `supcon_in`, `all`;
-режимы `smoke`, `quick`, `full`; устройства `cpu`, `cuda`, `mps`, `auto`.
-Дополнительные условия можно задать флагами:
+`demo_architecture` использует FakeData; флаги `--real-data --download`
+включают CIFAR. Флаг `--backbone resnet50 --dataset cifar100` меняет архитектуру
+и набор данных. Продолжение обучения: `python -m scripts.train --resume <run>/last.pt`.
 
-```bash
-python -m scripts.train --mode smoke --method ce --no-normalize-encoder --output-dir outputs/ce_raw
-python -m scripts.train --help
-python -m scripts.evaluate_neighbors --run-dir outputs/smoke/supcon_out --k 1 3 5 --device cpu --output-dir outputs/smoke/supcon_out/neighbors
-python -m experiments.batch_composition --mode smoke --seeds 42 43 --output-dir outputs/batch_composition
-python -m scripts.evaluate_neighbors --help
-```
+## Эксперименты
 
-`--batch-sampling balanced --samples-per-class K` задаёт состав контрастивного
-батча. Размер батча должен соответствовать ограничениям sampler. Для научного
-сравнения нужно учитывать число фактически использованных изображений, повторов
-и шагов, а не только эпохи. Результаты новых условий проверяются отдельно.
-
-Протоколы kNN, состава батча и fixed/dynamic temperature описаны
-[в руководстве дополнений](../docs/extensions.md). Парная оценка temperature:
+Команда сравнения random/balanced с условиями сохранённого эксперимента
+приведена в [отчёте](../docs/dec03_results.md). После обучения можно оценить encoder:
 
 ```bash
-python -m experiments.temperature_schedule --mode smoke --seeds 42 --pretrain-epochs 3 --linear-epochs 1 --output-dir outputs/temperature_schedule
+python -m scripts.evaluate_neighbors \
+  --run-dir outputs/dec03_batches_cifar/seed_42/random --k 1 3 5 \
+  --compare-initial --device cpu --output-dir outputs/neighbors
 ```
 
-## Авторский эталон
+`--compare-initial` сохраняет одинаковые запросы для encoder до/после обучения.
+Настройки нормализации, sampler и дополнительного temperature-сценария описаны
+в [extensions.md](../docs/extensions.md).
+
+## Проверки
 
 ```bash
 python -m scripts.fetch_author_reference
-python -m pytest tests/test_author_reference.py -q
-```
-
-Загрузка требует сеть и `curl`; во время тестов сеть не используется. Исходник
-скачивается по зафиксированному commit, проверяется SHA256 и хранится только
-в `outputs/reference`. Подробности — [в таблице источников](../docs/sources.md).
-
-## Notebook
-
-```bash
+python -m pytest -q
 python -m scripts.validate_tutorial_notebook
 ```
 
-Валидатор выполняет быстрые ячейки в чистом ядре и сохраняет outputs и локальный
-HTML-preview. Длительное обучение остаётся выключенным. Материал редактируется
-непосредственно в `.ipynb`; отдельного дубликата всех ячеек в Python-скрипте нет.
-`prepare_tutorial_assets.py` получает иллюстрации из сети; для чтения готового
-notebook достаточно сохранённой папки assets.
+Загрузка авторского loss и LICENSE требует сети и `curl`; commit и SHA256
+зафиксированы в `docs/author_reference.json`. Тесты затем выполняются офлайн.
+Валидатор notebook запускает чистое ядро и сохраняет outputs и HTML-preview.
+Длительное обучение по умолчанию выключено.
 
-Стадии, бюджеты и resume описаны [в руководстве обучения](../docs/training.md).
+Материал редактируется в `.ipynb`. `prepare_tutorial_assets.py` повторно получает
+иллюстрации; для чтения notebook достаточно сохранённых assets. Стадии обучения,
+checkpoint и ограничения resume — в [training.md](../docs/training.md).

@@ -1,5 +1,0 @@
-method,mode,data_source,backbone,seed,accuracy,macro_f1,ce_epochs,pretrain_epochs,linear_epochs,optimizer_steps,encoder_train_views,trainable_encoder_views,seconds,validation_seconds
-ce,smoke,synthetic_noise,resnet18,42,0.0,0.0,3,0,0,6,60,60,0.9050644580020162,0.13158550099979038
-simclr,smoke,synthetic_noise,resnet18,42,0.1,0.01818181818181818,0,1,1,4,60,40,1.18719283399696,0.04508745800194447
-supcon_out,smoke,synthetic_noise,resnet18,42,0.1,0.01818181818181818,0,1,1,4,60,40,1.1629701250058133,0.043812541000079364
-supcon_in,smoke,synthetic_noise,resnet18,42,0.1,0.01818181818181818,0,1,1,4,60,40,1.1466124170037801,0.044318084001133684

@@ -1,3 +1,0 @@
-method,stage,epoch,train_loss,train_accuracy,train_examples,encoder_train_views,optimizer_steps,lr_first,lr_last,seconds,trainable_encoder_views,val_loss,val_accuracy,val_macro_f1,validation_seconds
-simclr,pretrain,1,2.9540603160858154,,20,40,2,0.05,0.05,1.0984901249976247,40,,,,0.0
-simclr,linear,1,2.307809829711914,0.1,20,20,2,0.1,0.1,0.0887027089993353,0,2.305695915222168,0.1,0.01818181818181818,0.04508745800194447

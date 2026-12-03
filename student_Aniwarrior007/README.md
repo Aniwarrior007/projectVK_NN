@@ -1,34 +1,33 @@
 # Supervised Contrastive Learning
 
-Учебная часть Кудряшова Германа (Aniwarrior007): Python 3.11, PyTorch,
-CIFAR-10/100. Здесь находятся функции потерь, модели, обучение, проверки
-и [ноутбук с последовательным разбором](notebooks/supcon_from_scratch.ipynb).
+Учебный проект Кудряшова Германа: классификация изображений CIFAR-10/100
+и сравнение способов обучения признаков по статье Khosla et al.
+Используются Python 3.11, PyTorch и torchvision.
 
-SupCon сначала обучает представления: изображения одного класса образуют
-положительные пары, остальных классов — отрицательные. После этого encoder
-замораживается, а на его признаках обучается линейный classifier.
+Реализованы четыре метода: Cross-Entropy, SimCLR, SupCon с усреднением вне
+логарифма и SupCon с усреднением внутри логарифма. Для контрастивных методов
+сначала обучаются encoder и projection head, затем — линейный classifier
+на замороженных признаках. CE обучает encoder и classifier совместно.
 
 ```text
-Предобучение: изображение → два views → encoder → MLP → L2 → contrastive loss
-Линейная оценка: изображение → frozen encoder → classifier → cross-entropy
+Изображение → два случайных views → ResNet → MLP → contrastive loss
+Изображение → замороженный ResNet → Linear → cross-entropy
 ```
 
-Поддержаны CE, SimCLR, SupCon outside log и inside log. Для CE encoder и
-classifier обучаются совместно. Контрастивные методы используют две стадии.
-Основная модель — адаптированный ResNet-18; также доступен ResNet-50.
+Основная архитектура — ResNet-18 со входным блоком для изображений 32×32;
+также поддержан ResNet-50. Код использует обычные функции и `torch.nn.Module`.
 
-## Что принадлежит источникам
+## Материалы для изучения
 
-Алгоритм и формулы — из [статьи Khosla et al.](https://arxiv.org/pdf/2004.11362v5).
-Backbone создаётся готовой реализацией torchvision. Связанный код
-[HobbitLong/SupContrast](https://github.com/HobbitLong/SupContrast) использован
-для разбора методики и численной сверки. Это не реализация ResNet с нуля.
-[Таблица источников](docs/sources.md) показывает соответствие исходных файлов
-и наших модулей, зафиксированный commit и отличия.
+- [Учебный notebook](notebooks/supcon_from_scratch.ipynb): формулы, небольшие
+  примеры, маски пар, градиенты, архитектура и визуализации.
+- [Математика loss](docs/losses.md) и [архитектура](docs/architecture.md).
+- [Обучение и checkpoints](docs/training.md), [дополнительные эксперименты](docs/extensions.md).
+- [Отчёт экспериментов](docs/dec03_results.md) и [сохранённые измерения](results/dec03_cpu/README.md).
 
 ## Запуск
 
-Создайте окружение в корне репозитория, затем перейдите в эту папку:
+Начните из корня репозитория:
 
 ```bash
 python3.11 -m venv .venv
@@ -36,80 +35,58 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 cd student_Aniwarrior007
 python -m scripts.demo_losses
-python -m scripts.demo_architecture
-python -m scripts.train --mode smoke --method all --device cpu --output-dir outputs/smoke
 python -m notebook notebooks/supcon_from_scratch.ipynb
 ```
 
-В Windows активация из корня: `.venv\Scripts\Activate.ps1`.
-Команды ниже выполняются из `student_Aniwarrior007/` с активным окружением.
+В Windows активация окружения: `.venv\Scripts\Activate.ps1`.
+Все следующие команды выполняются из `student_Aniwarrior007/`.
+Для короткого обучения на CIFAR-10:
 
 ```bash
-# Короткий запуск CIFAR-10; требует скачивания данных.
 python -m scripts.train --config configs/quick.json --download
-# Продолжение с границы эпохи.
-python -m scripts.train --resume outputs/smoke/supcon_out/last.pt
-# Полный список параметров.
 python -m scripts.train --help
 ```
 
-`smoke` использует синтетический шум с произвольными метками и проверяет
-исполнение, а не качество. `quick` использует подвыборку CIFAR-10; `full`
-позволяет задать полный набор и свои эпохи. Устройства: CPU, CUDA, MPS или auto.
-Все настройки и измерения сохраняются в JSON/CSV; `data/` и `outputs/` вне Git.
+`--download` разрешает первое скачивание. Настройки задаются через JSON или CLI;
+результаты сохраняются в `outputs/`. Режим `smoke` проверяет исполнение на
+синтетических данных без скачивания. Полноразмерное обучение доступно в `full`.
 
-## Как читать код
+## Структура кода
 
-| Файлы | Задача |
+| Папка | Содержание |
 | --- | --- |
-| `supcon/losses_reference.py`, `scripts/demo_losses.py` | Прямое вычисление формул через циклы |
-| `supcon/losses.py` | Маски, нормализация, logsumexp и векторизация |
-| `supcon/data.py`, `supcon/models.py` | CIFAR, независимые views, encoder/head/classifier |
-| `supcon/training.py`, `supcon/experiment.py` | Циклы эпох, стадии и настройка эксперимента |
-| `supcon/checkpoint.py`, `supcon/evaluation.py` | Resume и итоговая оценка |
-| `supcon/neighbors.py`, `scripts/evaluate_neighbors.py` | Проверка признаков через kNN и поиск соседей |
-| `supcon/samplers.py` | Формирование батчей с заданным числом объектов класса |
-| `tests/` | Значения loss, градиенты, модели, данные и pipeline |
+| `supcon/` | Loss, данные, модели, обучение, checkpoints, метрики, kNN и sampler |
+| `scripts/` | Команды запуска, демонстрации и проверка notebook |
+| `experiments/` | Сравнение состава батча и расписаний temperature |
+| `tests/` | Математика, градиенты, модели, split, resume и протоколы оценки |
+| `notebooks/` | Учебный материал и небольшие данные для иллюстраций |
+| `results/dec03_cpu/` | Измерения на оригинальном CIFAR-10 и сводки проверок |
 
-Теория: [разбор статьи](docs/paper_notes.md), [loss](docs/losses.md),
-[архитектура](docs/architecture.md). Практика: [обучение](docs/training.md),
-[протокол сравнения](docs/experiment_protocol.md), [точки запуска](scripts/README.md).
+## Результаты
 
-## Дополнительные эксперименты
+В коротком эксперименте на CIFAR-10 сравнивались случайные и сбалансированные
+батчи: 1 000 train, 200 validation, 200 test, два seed, 2 эпохи предобучения
+и 1 эпоха линейной оценки. Средняя validation accuracy составила **11.75%**
+в обоих режимах. Увеличение числа позитивов в этих условиях не дало устойчивого улучшения.
 
-Условия сравнения и интерпретация результатов — в
-[руководстве дополнений](docs/extensions.md).
+Для encoder первого запуска kNN выбрал k=1 по validation и получил test accuracy
+**23.5%**. Линейный classifier обучался одну эпоху, поэтому результат не определяет
+общий рейтинг классификаторов. Полноценное сравнение четырёх методов требует
+большего бюджета. Условия, команды и все измерения приведены в [отчёте](docs/dec03_results.md).
+
+## Проверки и источники
 
 ```bash
-python -m scripts.evaluate_neighbors --run-dir outputs/smoke/supcon_out --k 1 3 5 --device cpu --output-dir outputs/smoke/supcon_out/neighbors
-python -m experiments.batch_composition --mode smoke --seeds 42 43 --output-dir outputs/batch_composition
-python -m experiments.temperature_schedule --mode smoke --seeds 42 --pretrain-epochs 3 --linear-epochs 1 --output-dir outputs/temperature_schedule
+python -m scripts.fetch_author_reference
+python -m pytest -q
+python -m scripts.validate_tutorial_notebook
 ```
 
-kNN строит банк по train с eval-преобразованиями и выбирает k по validation.
-Эксперимент состава батча сравнивает случайный sampler с группировкой по классам.
-Сбалансированный sampler не повторяет индексы внутри эпохи, но может отбросить
-остатки групп: фактические объёмы и бюджет нужно читать вместе с метриками.
-Синтетический режим служит проверкой этих инструментов.
+Для загрузки авторского эталона нужны сеть и `curl`; без него тесты с маркером
+`author` пропускаются. Остальные проверки работают офлайн. Последний полный
+набор — **298 успешных тестов**; сводки сохранены вместе с результатами.
 
-## Измерения и ограничения
-
-Базовые четыре метода проверены полным CPU smoke-циклом на ResNet-18.
-[Сохранённые результаты](results/smoke_cpu/README.md) получены на синтетических
-данных. Исторический прогон 29 ноября: 237 тестов без ошибок и пропусков,
-см. [отчёт](docs/training_test_results.md). Учебный notebook выполнен сверху вниз;
-[описание проверки](docs/notebook_validation.md).
-
-Полноценное сравнение базовых методов на CIFAR ещё не проведено. PCA/t-SNE в
-учебном notebook показывают признаки случайного encoder. Они не доказывают
-преимущество SupCon. JPEG-превью CIFAR используются для иллюстраций, а не вместо
-оригинального датасета в бенчмарке.
-
-Дополнения проверены 3 декабря: **298 тестов прошли**, все 26 кодовых ячеек
-ноутбука выполнены. Короткий эксперимент на оригинальном CIFAR-10 сравнил
-состав батча при seeds 42/43: средняя validation accuracy у обоих режимов 11.75%.
-Этого бюджета недостаточно для общего вывода о методе.
-[Отчёт, команды и ограничения](docs/dec03_results.md),
-[журналы и изображения](results/dec03_cpu/README.md).
-Прежние smoke-измерения сохранены отдельно.
-План оставшихся экспериментов — в [ROADMAP](ROADMAP.md).
+Основа проекта — [статья](https://arxiv.org/pdf/2004.11362v5),
+[SupContrast](https://github.com/HobbitLong/SupContrast) и torchvision ResNet.
+[Источники компонентов](docs/sources.md) описывают используемые файлы и отличия
+интерфейсов. Дальнейшие задачи перечислены в [ROADMAP](ROADMAP.md).

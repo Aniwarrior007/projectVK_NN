@@ -9,8 +9,6 @@
   "image_encoding": "Decoded Dataset Viewer JPEG previews; not pixel-identical benchmark originals",
   "usage": "Teaching figures and untrained-feature projection only; not CIFAR evaluation",
   "sample_sha256": "53beedfc28f6030c92cb7934013695f08e300680591091f9f5d8cce8f62de906",
-  "smoke_source": "results/smoke_cpu/comparison.json",
-  "smoke_comparison_sha256": "a0e92f10a3e2003a2c36d5e1244b64dc1f0886544c3a892f05b9ca5d936c7df7",
   "samples": [
     {
       "row_index": 0,
@@ -372,5 +370,7 @@
       "viewer_asset_path": "/cached-assets/uoft-cs/cifar10/--/0b2714987fa478483af9968de7c934580d0bb9a2/--/plain_text/train/64/img/image.jpg",
       "download_sha256": "65476a36f0b579fd6393a1fb329b1bf30e907868890979d8ba1492ae1d8a9b18"
     }
-  ]
+  ],
+  "comparison_source": "results/dec03_cpu/batches_cifar/comparison.json",
+  "cifar10_comparison_sha256": "8aad1e611b910d06541882a04789cda35f6fa2ebc6c2fa195c577e0b54b82c9a"
 }

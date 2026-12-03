@@ -58,8 +58,9 @@ def main():
                         labels=np.asarray([row["row"]["label"] for row in selected], dtype=np.int64),
                         row_indices=np.asarray([row["row_idx"] for row in selected], dtype=np.int64),
                         class_names=np.asarray(class_names))
-    smoke = assets / "smoke_comparison.json"
-    shutil.copyfile(root / "results/smoke_cpu/comparison.json", smoke)
+    comparison = assets / "cifar10_comparison.json"
+    comparison_source = "results/dec03_cpu/batches_cifar/comparison.json"
+    shutil.copyfile(root / comparison_source, comparison)
     metadata = {"dataset_url": "https://huggingface.co/datasets/uoft-cs/cifar10",
                 "original_dataset_url": "https://www.cs.toronto.edu/~kriz/cifar.html",
                 "api_url": api_url, "split": "train", "config": "plain_text",
@@ -68,8 +69,8 @@ def main():
                 "image_encoding": "Decoded Dataset Viewer JPEG previews; not pixel-identical benchmark originals",
                 "usage": "Teaching figures and untrained-feature projection only; not CIFAR evaluation",
                 "sample_sha256": hashlib.sha256(sample.read_bytes()).hexdigest(),
-                "smoke_source": "results/smoke_cpu/comparison.json",
-                "smoke_comparison_sha256": hashlib.sha256(smoke.read_bytes()).hexdigest(),
+                "comparison_source": comparison_source,
+                "cifar10_comparison_sha256": hashlib.sha256(comparison.read_bytes()).hexdigest(),
                 "samples": [item[1] for item in downloaded]}
     (assets / "cifar10_sample.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n")
     print("Сохранено 60 настоящих CIFAR-10 train-превью:", sample)

@@ -1,3 +1,0 @@
-supcon_out linear 1/1: loss=2.307855, accuracy=0.1000
-supcon_out: test accuracy=0.100000, macro F1=0.018182
-Результаты: outputs/pipeline_resume
