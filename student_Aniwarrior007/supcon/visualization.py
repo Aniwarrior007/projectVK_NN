@@ -21,16 +21,19 @@ def plot_comparison(results, path):
             (axes[1], [row["budget"]["seconds"] for row in rows]),
         ):
             axis.scatter([index + offset for offset in offsets], values)
-            for offset, value, row in zip(offsets, values, rows):
-                axis.annotate(f"seed {row['seed']}", (index + offset, value), xytext=(3, 5), textcoords="offset points", fontsize=8)
-    axes[0].set_ylabel("Validation accuracy")
+            for position, (offset, value, row) in enumerate(zip(offsets, values, rows)):
+                axis.annotate(f"seed {row['seed']}", (index + offset, value),
+                              xytext=(3, 5 if position % 2 == 0 else -14),
+                              textcoords="offset points", fontsize=8)
+    axes[0].set_ylabel("Accuracy на validation")
     axes[0].set_ylim(-0.02, 1.08)
-    axes[1].set_ylabel("Training loop time, s")
+    axes[1].set_ylabel("Время тренировочных циклов, с")
+    axes[1].margins(y=0.15)
     for axis in axes:
         axis.set_xticks(range(len(conditions)), conditions)
         axis.grid(axis="y", alpha=0.25)
         axis.set_xlim(-0.5, len(conditions) - 0.5)
-    fig.suptitle(f"SupCon comparison — {results[0].get('data_source', 'unknown')}")
+    fig.suptitle(f"Состав батча — {results[0].get('data_source', 'unknown')}")
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=140)

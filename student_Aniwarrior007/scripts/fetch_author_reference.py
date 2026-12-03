@@ -14,20 +14,23 @@ import tempfile
 def main() -> None:
     root = Path(__file__).resolve().parents[1]
     metadata = json.loads((root / "docs/author_reference.json").read_text())
-    destination = root / "outputs/reference/author_losses.py"
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=destination.parent) as temporary:
-        downloaded = Path(temporary) / "losses.py"
-        subprocess.run([
-            "curl", "--fail", "--silent", "--show-error", "--location",
-            "--max-time", "60", metadata["url"], "--output", str(downloaded),
-        ], check=True)
-        digest = hashlib.sha256(downloaded.read_bytes()).hexdigest()
-        if digest != metadata["sha256"]:
-            raise RuntimeError("SHA256 mismatch: downloaded source does not match the reviewed snapshot")
-        downloaded.replace(destination)
-    print(f"Авторский loss: {destination}")
-    print(f"Commit: {metadata['commit']}; SHA256: {digest}")
+    destination = root / "outputs/reference"
+    destination.mkdir(parents=True, exist_ok=True)
+    artifacts = [("author_losses.py", metadata["url"], metadata["sha256"]),
+                 ("author_LICENSE", metadata["license_url"], metadata["license_sha256"])]
+    with tempfile.TemporaryDirectory(dir=destination) as temporary:
+        for name, url, expected in artifacts:
+            downloaded = Path(temporary) / name
+            subprocess.run([
+                "curl", "--fail", "--silent", "--show-error", "--location",
+                "--max-time", "60", url, "--output", str(downloaded),
+            ], check=True)
+            if hashlib.sha256(downloaded.read_bytes()).hexdigest() != expected:
+                raise RuntimeError(f"SHA256 mismatch: {name}")
+        for name, _, _ in artifacts:
+            (Path(temporary) / name).replace(destination / name)
+    print(f"Авторский loss и исходная LICENSE: {destination}")
+    print(f"Commit: {metadata['commit']}")
 
 
 if __name__ == "__main__":

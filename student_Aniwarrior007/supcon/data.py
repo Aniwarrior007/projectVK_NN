@@ -66,8 +66,8 @@ class TwoViewTransform:
         self.transform = transform
 
     def __call__(self, image) -> Tensor:
-        first = self.transform(image)                   # [3,32,32], первый случайный view
-        second = self.transform(image)                  # [3,32,32], новый случайный view
+        first = self.transform(image)
+        second = self.transform(image)
         return torch.stack((first, second), dim=0)        # [2,3,32,32]
 
 

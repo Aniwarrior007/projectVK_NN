@@ -1,0 +1,18 @@
+{
+  "dataset": "CIFAR-10 Python archive",
+  "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+  "md5": "c58f30108f718f92721af3b95e74349a",
+  "sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "bytes": 170498071,
+  "archive_in_git": false,
+  "original_train_samples": 50000,
+  "original_test_samples": 10000,
+  "experiment_train_samples": 1000,
+  "experiment_validation_samples": 200,
+  "experiment_test_samples": 200,
+  "split_seed": 42,
+  "training_seeds": [
+    42,
+    43
+  ]
+}

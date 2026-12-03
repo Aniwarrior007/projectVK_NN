@@ -95,8 +95,8 @@ class ProjectionHead(nn.Module):
     def forward(self, features: Tensor) -> Tensor:
         if features.ndim != 2 or features.shape[0] < 1 or features.shape[1] != self.feature_dim:
             raise ValueError(f"features must have nonempty shape [N,{self.feature_dim}]")
-        projection = self.layers(features)              # [N,P], P=128 по умолчанию
-        return F.normalize(projection, p=2, dim=-1, eps=1e-12)  # [N,P], проекция z
+        projection = self.layers(features)
+        return F.normalize(projection, p=2, dim=-1, eps=1e-12)
 
 
 class SupConModel(nn.Module):
@@ -135,4 +135,4 @@ class LinearClassifier(nn.Module):
     def forward(self, features: Tensor) -> Tensor:
         if features.ndim != 2 or features.shape[0] < 1 or features.shape[1] != self.feature_dim:
             raise ValueError(f"features must have nonempty shape [N,{self.feature_dim}]")
-        return self.linear(features)                    # [N,C], logits для CE
+        return self.linear(features)

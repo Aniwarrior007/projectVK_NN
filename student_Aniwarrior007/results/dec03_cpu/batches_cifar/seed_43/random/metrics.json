@@ -1,0 +1,153 @@
+{
+  "status": "complete",
+  "method": "supcon_out",
+  "mode": "quick",
+  "dataset": "cifar10",
+  "data_source": "cifar10",
+  "backbone": "resnet18",
+  "device": "cpu",
+  "seed": 43,
+  "split_sha256": "628583eb2432b4b3b84a168c4775f0596462b9e0a519d5677c8322dbf331ac79",
+  "initial_encoder_sha256": "3d21538cbbd39ba6e4d3743c137a1988b2ce228e76adac0bfa378d9c4ff49cd5",
+  "best_validation_accuracy": 0.11,
+  "test": {
+    "loss": 2.298219223022461,
+    "accuracy": 0.12,
+    "macro_f1": 0.05487158985293313,
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        19
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        19
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        18
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        19
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        13
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        17
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        19
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        19
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        19
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        19
+      ]
+    ],
+    "n_samples": 200,
+    "seconds": 1.3748909999994794
+  },
+  "budget": {
+    "epochs_by_stage": {
+      "pretrain": 2,
+      "linear": 1
+    },
+    "optimizer_steps": 30,
+    "encoder_train_views": 5000,
+    "trainable_encoder_views": 4000,
+    "seconds": 81.08228295800654,
+    "validation_seconds": 1.3064974590015481
+  }
+}

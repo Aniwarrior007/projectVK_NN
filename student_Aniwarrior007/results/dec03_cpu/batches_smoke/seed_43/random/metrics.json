@@ -1,0 +1,153 @@
+{
+  "status": "complete",
+  "method": "supcon_out",
+  "mode": "smoke",
+  "dataset": "cifar10",
+  "data_source": "synthetic_noise",
+  "backbone": "resnet18",
+  "device": "cpu",
+  "seed": 43,
+  "split_sha256": "71196cb9820cdfd0a7309e784878cf90531f234e794eb5c088770bebcdc8ed89",
+  "initial_encoder_sha256": "3d21538cbbd39ba6e4d3743c137a1988b2ce228e76adac0bfa378d9c4ff49cd5",
+  "best_validation_accuracy": 0.1,
+  "test": {
+    "loss": 2.305562400817871,
+    "accuracy": 0.1,
+    "macro_f1": 0.01818181818181818,
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "n_samples": 10,
+    "seconds": 0.0504750000036438
+  },
+  "budget": {
+    "epochs_by_stage": {
+      "pretrain": 2,
+      "linear": 1
+    },
+    "optimizer_steps": 6,
+    "encoder_train_views": 100,
+    "trainable_encoder_views": 80,
+    "seconds": 2.6369355839997297,
+    "validation_seconds": 0.04882362499483861
+  }
+}

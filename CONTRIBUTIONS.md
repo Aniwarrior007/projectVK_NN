@@ -1,33 +1,39 @@
 # Распределение работы
 
-Текущая часть **Кудряшова Германа (Aniwarrior007)** выделена в
-**`student_Aniwarrior007/`**. Имя указано со слов участника; папка подписана
-по его GitHub-логину.
+Текущая базовая реализация находится в `student_Aniwarrior007/`.
+Ответственный — Кудряшов Герман (Aniwarrior007). Таблица показывает учебные
+задачи и файлы; авторство статьи и готовых библиотек отражено отдельно
+[в источниках](student_Aniwarrior007/docs/sources.md).
 
-| Ответственный | Пути внутри личной папки | Выполненная часть |
+| Ответственный | Файлы | Задача |
 | --- | --- | --- |
-| Кудряшов Герман (Aniwarrior007) | `supcon/losses.py`, `supcon/losses_reference.py`, `scripts/demo_losses.py`, `docs/losses.md` | Формулы 1–3, CE, маски, нормализация, стабильное вычисление, независимый эталон |
-| Кудряшов Герман (Aniwarrior007) | `supcon/models.py`, `supcon/data.py`, `scripts/demo_architecture.py` | ResNet-18/50, MLP, linear classifier, CIFAR, две аугментации |
-| Кудряшов Герман (Aniwarrior007) | `supcon/training.py`, `supcon/experiment.py`, `supcon/checkpoint.py`, `supcon/evaluation.py`, `scripts/train.py`, `configs/` | Четыре метода, две стадии, заморозка BatchNorm, resume, CLI и метрики |
-| Кудряшов Герман (Aniwarrior007) | `notebooks/`, скрипты сборки и проверки notebook | Учебный разбор с нуля, 2D-пример, визуализации и исполняемые ячейки |
-| Кудряшов Герман (Aniwarrior007) | `tests/`, `docs/`, `results/smoke_cpu/`, `ROADMAP.md` | Проверки, пояснения, протокол экспериментов и фактические smoke-результаты |
-| Крылов Евгений (kryyloves) | `student_kryyloves/experiments/dynamic_temperature.py`, `README.md` | Dynamic Temperature эксперимент, сравнение с фиксированной τ |
-| Общие материалы команды | `utils/requirements.txt` в корне репозитория | Зависимости Python; корневой и личный requirements ссылаются на один список |
+| Кудряшов Герман | `student_Aniwarrior007/supcon/losses.py`, `losses_reference.py`, `scripts/demo_losses.py` | Формулы 1–3, маски, нормализация, численная устойчивость и сверка |
+| Кудряшов Герман | `student_Aniwarrior007/supcon/models.py`, `data.py`, `scripts/demo_architecture.py` | Адаптация torchvision ResNet, MLP, classifier, CIFAR и аугментации |
+| Кудряшов Герман | `student_Aniwarrior007/supcon/training.py`, `experiment.py`, `checkpoint.py`, `evaluation.py`, `scripts/train.py`, `configs/` | Четыре метода, стадии, freeze/BatchNorm, resume, CLI и метрики |
+| Кудряшов Герман | `student_Aniwarrior007/notebooks/`, скрипт проверки | Учебное объяснение, 2D-пример и визуализации |
+| Кудряшов Герман | `student_Aniwarrior007/tests/`, `docs/`, `results/smoke_cpu/` | Проверки, протокол и фактические базовые smoke-результаты |
+| Крылов Евгений (kryyloves) | `student_kryyloves/experiments/dynamic_temperature_for_local.py`, `dynamic_temperature_for_colab.py`, `README.md` | Dynamic Temperature и сравнение с фиксированной τ |
+| Команда | `utils/requirements.txt` | Единый список зависимостей |
 
-Полноценные CIFAR-эксперименты и научное сравнение качества остаются в ROADMAP.
-GitHub-доступ к репозиторию и выполненная учебная часть учитываются отдельно:
-для записи вклада нужны файлы и описание работы соответствующего участника.
+## Дополнения Кудряшова Германа
 
-## Как добавить следующего участника
+| Файлы в `student_Aniwarrior007/` | Изменение |
+| --- | --- |
+| `supcon/models.py`, `supcon/experiment.py`, `scripts/train.py` | Переключатель нормализации encoder и сокращение дублирующих пояснений |
+| `supcon/neighbors.py`, `scripts/evaluate_neighbors.py`, `tests/test_neighbors.py` | kNN-оценка и поиск ближайших train-изображений |
+| `supcon/samplers.py`, `experiments/batch_composition.py` | Управление составом батча и сравнение условий |
+| `experiments/temperature_schedule.py`, `tests/test_temperature_experiment.py` | Контролируемое сравнение fixed/dynamic τ через общий pipeline и linear evaluation; развитие идеи Евгения |
+| `docs/sources.md`, README и ROADMAP | Соответствие исходным работам и описание собственных дополнений |
 
-1. Создать `student_<GitHub-login>/` с README: имя или логин, задача, файлы,
-   команды запуска, результаты и ограничения.
-2. Поместить туда его код и notebooks. Для изменения чужой части использовать
-   отдельный коммит или pull request с описанием вклада.
-3. Добавить строку в эту таблицу с фактическими файлами и выполненной задачей.
-4. Общие зависимости брать из `utils/requirements.txt`. Повторно используемый
-   код выносить в `utils/` по мере появления нескольких потребителей и описывать
-   в `utils/README.md`, какие части его используют.
+Новые инструменты проверены отдельно от исторических smoke-результатов:
+[отчёт 3 декабря](student_Aniwarrior007/docs/dec03_results.md),
+[сохранённые измерения](student_Aniwarrior007/results/dec03_cpu/README.md). Рефакторинг
+базовой части и новые эксперименты не меняют авторство исходного метода
+или ранее добавленных материалов других участников.
 
-Новые участники и распределение отдельных модулей уточняются по данным
-команды; история коммитов сохраняется при переносе файлов.
+## Добавление участника
+
+Создайте `student_<GitHub-login>/` с кодом, notebook и README. Укажите задачу,
+команды, результаты и ограничения; добавьте строку с фактическими файлами в
+таблицу. Общие функции выносите в `utils/`, когда они действительно используются
+несколькими частями. Изменения чужой части оформляйте отдельным коммитом или PR.
