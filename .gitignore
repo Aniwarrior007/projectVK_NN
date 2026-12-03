@@ -1,5 +1,8 @@
 # Окружения и локальные настройки.
 .venv/
+.python/
+.tools/
+.uv-cache/
 venv/
 .env
 .env.*

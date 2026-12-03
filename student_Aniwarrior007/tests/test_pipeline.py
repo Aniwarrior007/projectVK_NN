@@ -20,8 +20,9 @@ from supcon.training import build_optimizer_scheduler, select_device
 
 
 class TinyEncoder(models.Encoder):
-    def __init__(self, backbone="resnet18"):
+    def __init__(self, backbone="resnet18", *, normalize_features=True):
         nn.Module.__init__(self)
+        self.normalize_features = normalize_features
         self.backbone = backbone
         self.feature_dim = 8
         self._frozen = False
@@ -192,6 +193,22 @@ def test_metrics_known_predictions_and_weighted_loss():
     assert result["loss"] == pytest.approx(torch.nn.functional.cross_entropy(logits, targets).item())
 
 
+@pytest.mark.parametrize("supervised, mean, minimum, maximum", [(True, 7 / 3, 1, 3), (False, 1, 1, 1)])
+def test_positive_count_diagnostics_match_anchor_pairs(tiny_encoder, supervised, mean, minimum, maximum):
+    from supcon.losses import SupConLoss
+    from supcon.training import train_supcon_epoch
+
+    model = models.SupConModel()
+    loader = DataLoader(TensorDataset(torch.randn(3, 2, 3, 32, 32), torch.tensor([0, 0, 1])), batch_size=3)
+    optimizer, scheduler = build_optimizer_scheduler(model.parameters(), learning_rate=0.01,
+        momentum=0.9, weight_decay=0.0, total_steps=1)
+    metrics = train_supcon_epoch(model, loader, SupConLoss(normalize=False), optimizer, scheduler,
+                                torch.device("cpu"), supervised=supervised)
+    assert metrics["positive_count_mean"] == pytest.approx(mean)
+    assert metrics["positive_count_min"] == minimum
+    assert metrics["positive_count_max"] == maximum
+
+
 def test_warmup_and_cosine_are_step_based():
     parameter = nn.Parameter(torch.ones(1))
     optimizer, scheduler = build_optimizer_scheduler([parameter], learning_rate=1.0, momentum=0.9,
@@ -235,6 +252,62 @@ def test_presets_and_invalid_configuration():
         make_config(temperature=0).validate()
 
 
+@pytest.mark.parametrize("options", [
+    {"normalize_encoder": 1}, {"batch_sampling": "unknown"}, {"samples_per_class": 0},
+    {"batch_sampling": "balanced", "batch_size": 9, "samples_per_class": 2},
+    {"batch_sampling": "balanced", "batch_size": 10, "samples_per_class": 10},
+    {"method": "simclr", "batch_sampling": "balanced", "samples_per_class": 2},
+    {"method": "ce", "batch_sampling": "balanced", "samples_per_class": 2},
+    {"temperature_end": 0}, {"method": "ce", "temperature_end": 0.07},
+    {"method": "simclr", "temperature_end": 0.07},
+])
+def test_invalid_ablation_configuration(options):
+    with pytest.raises(ValueError):
+        make_config(**options).validate()
+
+
+def test_resume_old_config_and_history_without_new_fields(tiny_encoder, tmp_path):
+    config = make_config(device="cpu", output_dir=str(tmp_path), pretrain_epochs=2)
+    run_experiment(config, stop_after_epochs=1)
+    path = tmp_path / "last.pt"
+    checkpoint = load_checkpoint(path)
+    for field in ("normalize_encoder", "batch_sampling", "samples_per_class", "temperature_end"):
+        checkpoint["config"].pop(field)
+    for row in checkpoint["history"]:
+        for field in ("positive_count_mean", "positive_count_min", "positive_count_max", "temperature"):
+            row.pop(field)
+    torch.save(checkpoint, path)
+    assert run_experiment(config, resume=path)["status"] == "complete"
+    with (tmp_path / "history.csv").open() as handle:
+        rows = list(csv.DictReader(handle))
+    assert rows[0]["positive_count_mean"] == ""
+    assert rows[1]["positive_count_mean"] != ""
+
+
+def test_balanced_sampler_resume_and_positive_counts(tiny_encoder, tmp_path):
+    config = make_config(device="cpu", output_dir=str(tmp_path / "full"), train_samples=40,
+                         batch_sampling="balanced", samples_per_class=2, normalize_encoder=False,
+                         pretrain_epochs=2, linear_epochs=1, temperature=0.5, temperature_end=0.07)
+    uninterrupted = run_experiment(config)
+    partial = replace(config, output_dir=str(tmp_path / "partial"))
+    run_experiment(partial, stop_after_epochs=1)
+    resumed = run_experiment(partial, resume=tmp_path / "partial/last.pt")
+    full_state = load_checkpoint(tmp_path / "full/last.pt")
+    resumed_state = load_checkpoint(tmp_path / "partial/last.pt")
+    for field in ("model", "optimizer", "scheduler", "rng"):
+        assert_nested_equal(full_state[field], resumed_state[field])
+    assert without_timing(full_state["history"]) == without_timing(resumed_state["history"])
+    assert uninterrupted["test"]["accuracy"] == resumed["test"]["accuracy"]
+    temperatures = [row["temperature"] for row in full_state["history"] if row["stage"] == "pretrain"]
+    assert temperatures == pytest.approx([0.5, 0.07])
+    for row in full_state["history"]:
+        if row["stage"] == "pretrain":
+            assert row["positive_count_mean"] == 3
+            assert row["positive_count_min"] == row["positive_count_max"] == 3
+        else:
+            assert row["positive_count_mean"] is None
+
+
 @pytest.mark.parametrize("mode", ["quick", "full"])
 def test_real_dataset_paths_with_local_cifar_standin(tiny_encoder, monkeypatch, tmp_path, mode):
     class LocalCIFAR(experiment.SyntheticImages):
@@ -251,3 +324,11 @@ def test_real_dataset_paths_with_local_cifar_standin(tiny_encoder, monkeypatch, 
     assert result["status"] == "complete" and result["data_source"] == "cifar10"
     assert result["test"]["n_samples"] == 10
     assert result["budget"]["encoder_train_views"] == 60
+
+
+def test_temperature_schedule_endpoints_and_single_epoch():
+    config = make_config(temperature=0.5, temperature_end=0.07)
+    assert [experiment._temperature_at_epoch(config, epoch, 3) for epoch in range(3)] == pytest.approx([0.5, 0.285, 0.07])
+    assert experiment._temperature_at_epoch(config, 0, 1) == 0.5
+    fixed = replace(config, temperature_end=None)
+    assert [experiment._temperature_at_epoch(fixed, epoch, 3) for epoch in range(3)] == [0.5] * 3

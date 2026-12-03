@@ -37,6 +37,9 @@ class TrainConfig:
     mode: str = "smoke"
     dataset: str = "cifar10"
     backbone: str = "resnet18"
+    normalize_encoder: bool = True
+    batch_sampling: str = "random"
+    samples_per_class: int = 10
     device: str = "auto"
     output_dir: str = "outputs/run"
     data_dir: str = "data"
@@ -54,6 +57,7 @@ class TrainConfig:
     momentum: float = 0.9
     weight_decay: float = 1e-4
     temperature: float = 0.1
+    temperature_end: float | None = None
     warmup_epochs: float = 0.25
     min_lr_ratio: float = 0.01
     validation_fraction: float = 0.1
@@ -72,7 +76,11 @@ class TrainConfig:
             raise ValueError("Unknown dataset/backbone")
         if self.mode == "quick" and self.dataset != "cifar10":
             raise ValueError("quick mode uses CIFAR-10; use full for CIFAR-100")
-        for name in ("batch_size", "pretrain_epochs", "linear_epochs", "num_threads"):
+        if not isinstance(self.normalize_encoder, bool):
+            raise ValueError("normalize_encoder must be bool")
+        if self.batch_sampling not in ("random", "balanced"):
+            raise ValueError("batch_sampling must be random/balanced")
+        for name in ("batch_size", "pretrain_epochs", "linear_epochs", "num_threads", "samples_per_class"):
             value = getattr(self, name)
             if not isinstance(value, int) or isinstance(value, bool) or value < 1:
                 raise ValueError(f"{name} must be a positive integer")
@@ -80,7 +88,12 @@ class TrainConfig:
             value = getattr(self, name)
             if value is not None and (not isinstance(value, int) or isinstance(value, bool) or value < 1):
                 raise ValueError(f"{name} must be a positive integer or None")
-        if self.num_workers < 0 or not isinstance(self.num_workers, int):
+        if self.batch_sampling == "balanced":
+            if self.method not in ("supcon_out", "supcon_in"):
+                raise ValueError("balanced sampling uses class labels and is supported only for SupCon")
+            if self.batch_size % self.samples_per_class or self.batch_size // self.samples_per_class < 2:
+                raise ValueError("balanced batches require at least two classes and batch_size divisible by samples_per_class")
+        if not isinstance(self.num_workers, int) or isinstance(self.num_workers, bool) or self.num_workers < 0:
             raise ValueError("num_workers must be a nonnegative integer")
         for name in ("seed", "split_seed"):
             value = getattr(self, name)
@@ -89,6 +102,11 @@ class TrainConfig:
         for name in ("learning_rate", "linear_learning_rate", "temperature"):
             if not math.isfinite(getattr(self, name)) or getattr(self, name) <= 0:
                 raise ValueError(f"{name} must be positive and finite")
+        if self.temperature_end is not None:
+            if self.method not in ("supcon_out", "supcon_in"):
+                raise ValueError("temperature_end is supported only for SupCon")
+            if not math.isfinite(self.temperature_end) or self.temperature_end <= 0:
+                raise ValueError("temperature_end must be positive and finite")
         for name in ("weight_decay", "warmup_epochs"):
             if not math.isfinite(getattr(self, name)) or getattr(self, name) < 0:
                 raise ValueError(f"{name} must be nonnegative and finite")
@@ -173,6 +191,15 @@ def prepare_data(config):
                  worker_init_fn=seed_worker, generator=torch.Generator().manual_seed(config.seed + offset),
                  pin_memory=False, drop_last=False)
                for offset, (name, dataset) in enumerate(datasets.items())}
+    if config.batch_sampling == "balanced":
+        from .samplers import BalancedClassBatchSampler
+
+        generator = torch.Generator().manual_seed(config.seed)
+        labels = [base.targets[index] for index in train_indices]
+        sampler = BalancedClassBatchSampler(labels, config.batch_size, config.samples_per_class,
+                                            generator=generator)
+        loaders["contrastive"] = DataLoader(datasets["contrastive"], batch_sampler=sampler,
+            num_workers=config.num_workers, worker_init_fn=seed_worker, generator=generator)
     split = {"source": "synthetic_noise" if config.mode == "smoke" else config.dataset,
              "split_seed": config.split_seed, "train_indices": train_indices,
              "validation_indices": val_indices,
@@ -201,7 +228,9 @@ def _write_csv(path, rows):
         return
     temporary = path.with_suffix(path.suffix + ".tmp")
     with temporary.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        # У старых checkpoint нет новых диагностических колонок.
+        fields = list(dict.fromkeys(key for row in rows for key in row))
+        writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
     temporary.replace(path)
@@ -211,6 +240,49 @@ def _classification_model(encoder, classes, *, frozen):
     if frozen:
         encoder.freeze()
     return nn.Sequential(OrderedDict(encoder=encoder, classifier=LinearClassifier(encoder.feature_dim, classes)))
+
+
+def _check_resume(config, payload, output):
+    """Разрешены только смена устройства и каталога, иначе меняется эксперимент."""
+    if payload:
+        if not {"split", "history", "optimizer", "scheduler", "rng", "completed_epochs"} <= payload.keys():
+            raise ValueError("Resume requires a full last.pt/pretrain.pt, not inference-only best.pt")
+        # Новые поля получают прежние defaults, поэтому старые checkpoints совместимы.
+        old = asdict(TrainConfig(**payload["config"]))
+        new = asdict(config)
+        for field in ("output_dir", "device"):
+            old.pop(field); new.pop(field)
+        if old != new:
+            raise ValueError("Resume config differs from checkpoint; schedule/data changes are forbidden")
+    elif (output / "config.json").exists() or (output / "last.pt").exists():
+        raise FileExistsError("Output already contains a run; use --resume or another output directory")
+
+
+def _stage_optimizer(config, stage, epochs, model, loader):
+    parameters = model.classifier.parameters() if stage == "linear" else model.parameters()
+    learning_rate = config.linear_learning_rate if stage == "linear" else config.learning_rate
+    return build_optimizer_scheduler(
+        parameters, learning_rate=learning_rate, momentum=config.momentum,
+        weight_decay=config.weight_decay, total_steps=epochs * len(loader),
+        warmup_steps=math.ceil(config.warmup_epochs * len(loader)), min_lr_ratio=config.min_lr_ratio)
+
+
+def _temperature_at_epoch(config, epoch, total_epochs):
+    if config.temperature_end is None or total_epochs == 1:
+        return config.temperature
+    progress = epoch / (total_epochs - 1)
+    return config.temperature_end + (config.temperature - config.temperature_end) * (1 + math.cos(math.pi * progress)) / 2
+
+
+def _restore_stage(payload, model, optimizer, scheduler, device, loaders):
+    model.load_state_dict(payload["model"])
+    optimizer.load_state_dict(payload["optimizer"])
+    for state in optimizer.state.values():
+        for name, value in state.items():
+            if isinstance(value, torch.Tensor):
+                state[name] = value.to(device)
+    scheduler.load_state_dict(payload["scheduler"])
+    restore_rng(payload["rng"], device, loaders)
 
 
 def run_experiment(config: TrainConfig, *, resume=None, stop_after_epochs=None):
@@ -226,17 +298,7 @@ def run_experiment(config: TrainConfig, *, resume=None, stop_after_epochs=None):
     torch.set_num_threads(config.num_threads)
     output = Path(config.output_dir)
     payload = load_checkpoint(resume) if resume else None
-    if payload:
-        if not {"split", "history", "optimizer", "scheduler", "rng", "completed_epochs"} <= payload.keys():
-            raise ValueError("Resume requires a full last.pt/pretrain.pt, not inference-only best.pt")
-        old = payload["config"].copy()
-        new = asdict(config)
-        for field in ("output_dir", "device"):
-            old.pop(field); new.pop(field)
-        if old != new:
-            raise ValueError("Resume config differs from checkpoint; schedule/data changes are forbidden")
-    elif (output / "config.json").exists() or (output / "last.pt").exists():
-        raise FileExistsError("Output already contains a run; use --resume or another output directory")
+    _check_resume(config, payload, output)
     output.mkdir(parents=True, exist_ok=True)
     seed_everything(config.seed)
     loaders, classes, split = prepare_data(config)
@@ -262,8 +324,9 @@ def run_experiment(config: TrainConfig, *, resume=None, stop_after_epochs=None):
         write_json(output / "metrics.json", payload["result"])
         return payload["result"]
     seed_everything(config.seed)  # одинаковая инициализация encoder, независимо от метода/data setup
-    model = (_classification_model(Encoder(config.backbone), classes, frozen=False)
-             if config.method == "ce" else SupConModel(config.backbone))
+    model = (_classification_model(Encoder(config.backbone, normalize_features=config.normalize_encoder),
+                                   classes, frozen=False) if config.method == "ce" else
+             SupConModel(config.backbone, normalize_encoder=config.normalize_encoder))
     initial_hash = _encoder_fingerprint(model.encoder)
     stages = [("ce", config.resolved_ce_epochs)] if config.method == "ce" else [
         ("pretrain", config.pretrain_epochs), ("linear", config.linear_epochs)]
@@ -282,29 +345,19 @@ def run_experiment(config: TrainConfig, *, resume=None, stop_after_epochs=None):
                 continue
         model = model.to(device)
         train_loader = loaders["contrastive" if stage == "pretrain" else "classification"]
-        learning_rate = config.linear_learning_rate if stage == "linear" else config.learning_rate
-        parameters = model.classifier.parameters() if stage == "linear" else model.parameters()
-        optimizer, scheduler = build_optimizer_scheduler(
-            parameters, learning_rate=learning_rate, momentum=config.momentum, weight_decay=config.weight_decay,
-            total_steps=epochs * len(train_loader), warmup_steps=math.ceil(config.warmup_epochs * len(train_loader)),
-            min_lr_ratio=config.min_lr_ratio)
+        optimizer, scheduler = _stage_optimizer(config, stage, epochs, model, train_loader)
         start_epoch = 0
         best_state, best_accuracy = None, -1.0
         if payload and stage == payload["stage"]:
-            model.load_state_dict(payload["model"])
-            optimizer.load_state_dict(payload["optimizer"])
-            for state in optimizer.state.values():
-                for name, value in state.items():
-                    if isinstance(value, torch.Tensor):
-                        state[name] = value.to(device)
-            scheduler.load_state_dict(payload["scheduler"])
+            _restore_stage(payload, model, optimizer, scheduler, device, loaders)
             start_epoch = payload["completed_epochs"]
             best_state, best_accuracy = payload["best_model"], payload["best_accuracy"]
             initial_hash = payload["initial_encoder_sha256"]
-            restore_rng(payload["rng"], device, loaders)
             payload = None
         for epoch in range(start_epoch, epochs):
             if stage == "pretrain":
+                # Значение выводится из номера эпохи, поэтому resume продолжает то же расписание.
+                criterion.temperature = _temperature_at_epoch(config, epoch, epochs)
                 metrics = train_supcon_epoch(model, train_loader, criterion, optimizer, scheduler, device,
                                                supervised=config.method != "simclr")
                 validation = None
@@ -315,6 +368,7 @@ def run_experiment(config: TrainConfig, *, resume=None, stop_after_epochs=None):
                 if validation["accuracy"] > best_accuracy:
                     best_accuracy, best_state = validation["accuracy"], cpu_state(model)
             row = {"method": config.method, "stage": stage, "epoch": epoch + 1, **metrics,
+                   "temperature": criterion.temperature if stage == "pretrain" else None,
                    "trainable_encoder_views": 0 if stage == "linear" else metrics["encoder_train_views"],
                    "val_loss": validation["loss"] if validation else None,
                    "val_accuracy": validation["accuracy"] if validation else None,

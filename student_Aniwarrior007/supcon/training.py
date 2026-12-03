@@ -59,6 +59,8 @@ def _train_epoch(model, loader, optimizer, scheduler, device, *, criterion, cont
     model.train()  # Encoder.freeze() сохраняет eval() frozen-энкодера и его BN.
     total_loss, correct, examples, views_count, steps = 0.0, 0, 0, 0, 0
     first_lr, last_lr = None, None
+    positive_total, anchor_count = 0, 0
+    positive_min, positive_max = None, None
     synchronize(device)
     start = time.perf_counter()
     for images, labels in loader:
@@ -71,8 +73,19 @@ def _train_epoch(model, loader, optimizer, scheduler, device, *, criterion, cont
             projections = model(images.reshape(-1, 3, 32, 32)).reshape(batch_size, n_views, -1)
             loss = criterion(projections, labels) if supervised else criterion(projections)
             views_count += batch_size * n_views
+            if supervised:
+                _, inverse, counts = labels.unique(return_inverse=True, return_counts=True)
+                positives = counts[inverse] * n_views - 1
+            else:
+                positives = torch.full_like(labels, n_views - 1)
+            # Каждый исходный объект даёт V anchors с одинаковым числом позитивов.
+            positive_total += int(positives.sum().item()) * n_views
+            anchor_count += batch_size * n_views
+            batch_min, batch_max = int(positives.min().item()), int(positives.max().item())
+            positive_min = batch_min if positive_min is None else min(positive_min, batch_min)
+            positive_max = batch_max if positive_max is None else max(positive_max, batch_max)
         else:
-            logits = model(images)                       # [B,C], CE или frozen linear model
+            logits = model(images)                       # [B,C]
             loss = criterion(logits, labels)
             correct += int((logits.argmax(1) == labels).sum().item())
             views_count += batch_size
@@ -94,7 +107,9 @@ def _train_epoch(model, loader, optimizer, scheduler, device, *, criterion, cont
             "train_accuracy": None if contrastive else correct / examples,
             "train_examples": examples, "encoder_train_views": views_count,
             "optimizer_steps": steps, "lr_first": first_lr, "lr_last": last_lr,
-            "seconds": time.perf_counter() - start}
+            "seconds": time.perf_counter() - start,
+            "positive_count_mean": positive_total / anchor_count if anchor_count else None,
+            "positive_count_min": positive_min, "positive_count_max": positive_max}
 
 
 def train_supcon_epoch(model, loader, criterion, optimizer, scheduler, device, *, supervised=True):

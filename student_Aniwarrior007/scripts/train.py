@@ -16,13 +16,16 @@ def main() -> None:
     parser.add_argument("--dataset", choices=["cifar10", "cifar100"])
     parser.add_argument("--backbone", choices=["resnet18", "resnet50"])
     parser.add_argument("--device", choices=["auto", "cpu", "cuda", "mps"])
+    parser.add_argument("--batch-sampling", choices=["random", "balanced"])
+    parser.add_argument("--normalize-encoder", action=argparse.BooleanOptionalAction)
     for name in ("output_dir", "data_dir"):
         parser.add_argument("--" + name.replace("_", "-"))
     for name in ("seed", "split_seed", "batch_size", "num_workers", "num_threads", "pretrain_epochs",
-                 "linear_epochs", "ce_epochs", "train_samples", "validation_samples", "test_samples"):
+                 "linear_epochs", "ce_epochs", "train_samples", "validation_samples", "test_samples",
+                 "samples_per_class"):
         parser.add_argument("--" + name.replace("_", "-"), type=int)
     for name in ("learning_rate", "linear_learning_rate", "momentum", "weight_decay", "temperature",
-                 "warmup_epochs", "min_lr_ratio", "validation_fraction"):
+                 "warmup_epochs", "min_lr_ratio", "validation_fraction", "temperature_end"):
         parser.add_argument("--" + name.replace("_", "-"), type=float)
     parser.add_argument("--download", action=argparse.BooleanOptionalAction)
     parser.add_argument("--config", help="JSON с полными или частичными настройками")

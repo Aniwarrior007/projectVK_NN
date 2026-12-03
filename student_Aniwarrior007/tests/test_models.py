@@ -164,6 +164,31 @@ def test_encoder_checkpoint_roundtrip(tmp_path):
         torch.testing.assert_close(restored(images), expected)
 
 
+def test_encoder_normalization_switch_preserves_raw_features():
+    normalized = Encoder().eval()
+    raw = Encoder(normalize_features=False).eval()
+    raw.load_state_dict(normalized.state_dict())
+    images = torch.randn(2, 3, 32, 32)
+    with torch.no_grad():
+        raw_features = raw(images)
+        torch.testing.assert_close(raw_features, raw.network(images))
+        torch.testing.assert_close(normalized(images), torch.nn.functional.normalize(raw_features, dim=-1))
+    assert not torch.allclose(raw_features.norm(dim=-1), torch.ones(2))
+
+
+def test_projection_stays_normalized_when_encoder_normalization_is_disabled():
+    model = SupConModel(normalize_encoder=False).eval()
+    assert not model.encoder.normalize_features
+    with torch.no_grad():
+        projection = model(torch.randn(2, 3, 32, 32))
+    torch.testing.assert_close(projection.norm(dim=-1), torch.ones(2))
+
+
+def test_encoder_rejects_non_boolean_normalization_option():
+    with pytest.raises(TypeError, match="normalize_features"):
+        Encoder(normalize_features="false")
+
+
 @pytest.mark.parametrize("shape", [(2, 2, 3, 32, 32), (2, 1, 32, 32), (2, 3, 28, 28), (0, 3, 32, 32)])
 def test_encoder_rejects_wrong_shapes(shape):
     with pytest.raises(ValueError, match="images"):
