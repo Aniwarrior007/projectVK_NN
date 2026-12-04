@@ -12,11 +12,12 @@
 | Кудряшов Герман | `student_Aniwarrior007/supcon/training.py`, `experiment.py`, `checkpoint.py`, `evaluation.py`, `scripts/train.py`, `configs/` | Четыре метода, стадии, freeze/BatchNorm, resume, CLI и метрики |
 | Кудряшов Герман | `student_Aniwarrior007/notebooks/`, скрипт проверки | Учебное объяснение, 2D-пример и визуализации |
 | Кудряшов Герман | `student_Aniwarrior007/tests/`, `docs/`, `results/smoke_cpu/` | Проверки, протокол и фактические базовые smoke-результаты |
-| Крылов Евгений (kryyloves) | `student_kryyloves/experiments/dynamic_temperature_for_local.py`, `dynamic_temperature_for_colab.py`, `README.md` | Dynamic Temperature и сравнение с фиксированной τ |
+| Крылов Евгений (kryyloves) | `student_kryyloves/experiments/ablation_losses.py`, `dynamic_temperature_for_local.py`, `notebooks/dynamic_tau_supcon.ipynb`, `notebooks/attraction_and_repulsion_only.ipynb`, `notebooks/anti_supcon.ipynb`, `notebooks/knn_negatives.ipynb`, `README.md` | Dynamic Temperature; абляции SupCon (Only Attraction/Repulsion, Anti-SupCon, k-NN Negatives) |
 | Анастасия (a-tolkalina) | `student_a.tolkalina/cifar_coarse.py`, `supcon_coarse_prototypes.ipynb`, `figures/` | Внутриклассовые прототипы, жёсткие и мягкие веса пар, штраф JS |
 | Команда | `utils/requirements.txt` | Единый список зависимостей |
 
 Результаты эксперимента с прототипами приведены в исследовательском ноутбуке Анастасии.
+Результаты абляционных экспериментов Евгения — в его ноутбуках и [README](student_kryyloves/README.md).
 
 ## Дополнения Кудряшова Германа
 

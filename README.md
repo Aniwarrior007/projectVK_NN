@@ -6,7 +6,7 @@ CIFAR-10/100. Части участников находятся в отдель
 | Папка | Ответственный | Содержание |
 | --- | --- | --- |
 | [student_Aniwarrior007](student_Aniwarrior007/README.md) | Кудряшов Герман (Aniwarrior007) | Базовая реализация CE, SimCLR, SupCon out/in; обучение, тесты, notebook; исследование признаков и состава батча |
-| [student_kryyloves](student_kryyloves/README.md) | Крылов Евгений (kryyloves) | Отдельный эксперимент с динамической температурой |
+| [student_kryyloves](student_kryyloves/README.md) | Крылов Евгений (kryyloves) | Dynamic Temperature и абляции SupCon (Only Attraction/Repulsion, Anti-SupCon, k-NN Negatives) |
 | [student_a.tolkalina](student_a.tolkalina/README.md) | Анастасия (a-tolkalina) | [Исследование жёстких и мягких прототипов в SupCon на CIFAR-100](student_a.tolkalina/supcon_coarse_prototypes.ipynb) |
 | [utils](utils/README.md) | Команда | Общие зависимости Python |
 
@@ -23,12 +23,15 @@ CIFAR-10/100. Части участников находятся в отдель
   состав батча на CIFAR-10, kNN и контролируемый temperature smoke.
 - [Измеренные smoke-результаты базовых методов](student_Aniwarrior007/results/smoke_cpu/README.md).
 - Dynamic Temperature: [локальный скрипт](student_kryyloves/experiments/dynamic_temperature_for_local.py),
-  [версия Colab](student_kryyloves/experiments/dynamic_temperature_for_colab.py).
+  [ноутбук](student_kryyloves/notebooks/dynamic_tau_supcon.ipynb).
+- Абляции SupCon: [Only Attraction/Repulsion](student_kryyloves/notebooks/attraction_and_repulsion_only.ipynb),
+  [Anti-SupCon](student_kryyloves/notebooks/anti_supcon.ipynb),
+  [k-NN Negatives](student_kryyloves/notebooks/knn_negatives.ipynb).
 
 В части Анастасии завершено сравнение четырёх вариантов SupCon на CIFAR-100.
-Smoke-метрики базовой части получены на синтетических данных. Эксперимент
-Dynamic Temperature хранится и описывается отдельно; его кривые loss не являются
-сравнением accuracy четырёх базовых методов на CIFAR.
+Smoke-метрики базовой части получены на синтетических данных. Эксперименты
+Евгения проведены на CIFAR-10 с ResNet-18 и T4 GPU; результаты и выводы —
+в [README его папки](student_kryyloves/README.md).
 
 ## Запуск базовой части
 
