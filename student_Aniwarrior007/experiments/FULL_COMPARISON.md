@@ -54,3 +54,10 @@ files.download('/content/drive/MyDrive/projectVK_NN/full_cifar10_seed42/results.
 
 Архив можно передать в этот чат. Для GitHub копируются результаты из архива
 в student_Aniwarrior007/results/full_cifar10_seed42, без .pt и датасета.
+
+Для локальной автоматической публикации после запуска GPU-процесса:
+`python -m scripts.publish_full_results --wait-pid PID`.
+Нужны авторизованный gh и git. Публикатор проверяет полноту результатов и
+загружает только results/full_cifar10_seed42 через отдельный worktree поверх
+origin/main, без force push. При ошибке локальный ZIP сохраняется.
+Состояние: outputs/full_publish_status.json.
