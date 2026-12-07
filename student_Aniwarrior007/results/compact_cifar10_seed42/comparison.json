@@ -1,0 +1,57 @@
+{
+  "status": "complete",
+  "rows": [
+    {
+      "method": "ce",
+      "test_accuracy": 0.568,
+      "macro_f1": 0.5382291602722443,
+      "knn_accuracy": 0.5924,
+      "selected_k": 20,
+      "training_seconds": 1154.303217668,
+      "validation_seconds": 506.084697252998,
+      "analysis_seconds": 28.5274797080001,
+      "encoder_views": 250000,
+      "optimizer_steps": 1000
+    },
+    {
+      "method": "simclr",
+      "test_accuracy": 0.3523,
+      "macro_f1": 0.334955697113145,
+      "knn_accuracy": 0.4651,
+      "selected_k": 20,
+      "training_seconds": 895.7574663759997,
+      "validation_seconds": 93.14663029199892,
+      "analysis_seconds": 28.65842054099994,
+      "encoder_views": 250000,
+      "optimizer_steps": 600
+    },
+    {
+      "method": "supcon_out",
+      "test_accuracy": 0.2967,
+      "macro_f1": 0.24591997254612416,
+      "knn_accuracy": 0.4343,
+      "selected_k": 20,
+      "training_seconds": 976.6347422509998,
+      "validation_seconds": 96.49452370800009,
+      "analysis_seconds": 28.959393042001466,
+      "encoder_views": 250000,
+      "optimizer_steps": 600
+    },
+    {
+      "method": "supcon_in",
+      "test_accuracy": 0.2975,
+      "macro_f1": 0.23784075834773571,
+      "knn_accuracy": 0.408,
+      "selected_k": 20,
+      "training_seconds": 946.7366900829966,
+      "validation_seconds": 100.37131200099975,
+      "analysis_seconds": 28.58606024999972,
+      "encoder_views": 250000,
+      "optimizer_steps": 600
+    }
+  ],
+  "same_split": true,
+  "same_initial_encoder": true,
+  "budget_note": "CE epochs=2*pretrain+linear matches encoder forward views; FLOPs/backward/time differ.",
+  "projection_note": "Same 2000 stratified test positions; projections fit separately, axes are not directly comparable."
+}

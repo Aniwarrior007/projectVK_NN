@@ -1,0 +1,153 @@
+{
+  "status": "complete",
+  "method": "supcon_out",
+  "mode": "full",
+  "dataset": "cifar10",
+  "data_source": "cifar10",
+  "backbone": "resnet18",
+  "device": "mps",
+  "seed": 42,
+  "split_sha256": "ff76b7973aeba574004e2c49ee5af8bbdc38467bc49c768f8afcb7a730dafeac",
+  "initial_encoder_sha256": "99e96cdd94ea95d29118bd46a1fd37c10f92966b04eb5c7917deb5c6fe3fa2d9",
+  "best_validation_accuracy": 0.3,
+  "test": {
+    "loss": 2.016857196044922,
+    "accuracy": 0.2967,
+    "macro_f1": 0.24591997254612416,
+    "confusion_matrix": [
+      [
+        499,
+        3,
+        116,
+        4,
+        0,
+        6,
+        51,
+        1,
+        311,
+        9
+      ],
+      [
+        91,
+        220,
+        29,
+        18,
+        0,
+        3,
+        36,
+        1,
+        451,
+        151
+      ],
+      [
+        109,
+        2,
+        244,
+        15,
+        0,
+        78,
+        514,
+        3,
+        24,
+        11
+      ],
+      [
+        89,
+        2,
+        198,
+        61,
+        0,
+        217,
+        393,
+        2,
+        17,
+        21
+      ],
+      [
+        83,
+        3,
+        135,
+        19,
+        0,
+        56,
+        675,
+        0,
+        15,
+        14
+      ],
+      [
+        67,
+        0,
+        176,
+        50,
+        0,
+        300,
+        382,
+        1,
+        7,
+        17
+      ],
+      [
+        37,
+        0,
+        84,
+        9,
+        0,
+        25,
+        835,
+        0,
+        5,
+        5
+      ],
+      [
+        73,
+        0,
+        219,
+        87,
+        0,
+        257,
+        315,
+        15,
+        13,
+        21
+      ],
+      [
+        337,
+        6,
+        49,
+        4,
+        0,
+        0,
+        12,
+        1,
+        576,
+        15
+      ],
+      [
+        142,
+        128,
+        62,
+        24,
+        0,
+        12,
+        43,
+        13,
+        359,
+        217
+      ]
+    ],
+    "n_samples": 10000,
+    "seconds": 23.253236124999603
+  },
+  "budget": {
+    "epochs_by_stage": {
+      "pretrain": 10,
+      "linear": 5
+    },
+    "optimizer_steps": 600,
+    "encoder_train_views": 250000,
+    "trainable_encoder_views": 200000,
+    "seconds": 976.6347422509998,
+    "validation_seconds": 96.49452370800009
+  }
+}
