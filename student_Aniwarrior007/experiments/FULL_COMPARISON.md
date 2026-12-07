@@ -61,3 +61,16 @@ files.download('/content/drive/MyDrive/projectVK_NN/full_cifar10_seed42/results.
 загружает только results/full_cifar10_seed42 через отдельный worktree поверх
 origin/main, без force push. При ошибке локальный ZIP сохраняется.
 Состояние: outputs/full_publish_status.json.
+
+## Ускоренный протокол (ограниченный бюджет)
+
+```bash
+python -m experiments.full_comparison --preset compact --device auto
+```
+
+10 000 стратифицированных train из того же split, все 5 000 validation и
+10 000 test. B256, ResNet18, tau0.1, seed42; contrastive10+linear5, CE25.
+Результаты отделены в outputs/compact_cifar10_seed42 и results/compact_cifar10_seed42.
+Ожидаемое время на текущем MPS: около60–100мин, без гарантии жёсткого дедлайна.
+Это сравнение при ограниченном бюджете, не полноразмерная репликация статьи.
+Автопубликация: python -m scripts.publish_full_results --preset compact --wait-pid PID.

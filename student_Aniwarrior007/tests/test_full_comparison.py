@@ -29,3 +29,11 @@ def test_partial(tmp_path):
 def test_mismatch(tmp_path):
     fixture_run(tmp_path,'ce'); fixture_run(tmp_path,'simclr','other')
     with pytest.raises(AssertionError): summarize(tmp_path)
+
+
+def test_compact_protocol():
+    for m in METHODS:
+        c=configuration(m,Path('run'),Path('data'),'mps','compact'); c.validate()
+        assert (c.train_samples,c.batch_size,c.pretrain_epochs,c.linear_epochs,c.resolved_ce_epochs)==(10000,256,10,5,25)
+        assert c.validation_samples is c.test_samples is None
+        assert (c.seed,c.split_seed,c.temperature)==(42,42,0.1)
